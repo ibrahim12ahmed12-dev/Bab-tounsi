@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bab Tounsi</title>
+<meta name="claude:search" content="Learn to speak Tunisian Arabic by talking with Younes or Ines, two Tunisian friends who answer back, help in English or French, remember you, and go over your mistakes out loud and in writing. Also a searchable phrase book and dictionary of Tunisian words with English and French, ten short listen-and-answer warm-ups, and photographs of Sidi Bou Said. A Derja or Tounsi conversation partner and spoken language trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta name="theme-color" content="#14589b"><script src="speech.js"></script><script src="bridge.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Photographs of Sidi Bou Said, lime-white and one blue. The pictures carry it; the type stays quiet. */
+:root{color-scheme:light;--wall:#fbfaf6;--blue:#14589b;--ink:#0d2740;--soft:#4c6075}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--wall);color:var(--ink);font:18px/1.5 Tajawal,system-ui,sans-serif}
+h1,h2,.ar{font-family:"El Messiri",Tajawal,sans-serif}h1,h2,p{margin:0}h1,h2{line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;touch-action:manipulation}:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--blue);outline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#front{position:fixed;inset:0;background:#7f9bb0;overflow:hidden}
+#dp{transition:transform 1.5s cubic-bezier(.4,0,.2,1),opacity 1.1s .35s;transform-origin:50% 58%}.open #dp{transform:scale(1.9);opacity:0}
+#under{object-position:60% 30%}
+#cap{position:absolute;inset:auto 0 0;color:#fff;padding:130px 24px calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0a182600,#0a1826d9 62%);transition:opacity .4s}.open #cap{opacity:0}
+#cap .ar{display:block;font-size:46px;line-height:1.35;font-weight:700}#cap h1{font:500 25px/1.2 Tajawal,sans-serif}#cap p{margin-top:12px;font-size:18px}
+#talk{position:fixed;inset:0;background:var(--wall);display:grid;grid-template-rows:42% minmax(0,1fr)}
+#view{position:relative;overflow:hidden}#view .shot{transition:opacity 1.2s;object-position:50% 62%}#view #sea{object-position:50% 34%}#view #near{opacity:0}.you #near{opacity:1}
+#bar{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 34px;background:linear-gradient(#0a1826a6,#0a182600);color:#fff}#bar button{padding:0 10px;font-weight:700}
+#dots{position:absolute;inset:auto 0 0;height:3px;background:#ffffff80}#dots i{display:block;height:100%;width:0;background:var(--blue);transition:width .6s}
+#say{display:flex;flex-direction:column;padding:0 24px calc(12px + env(safe-area-inset-bottom,0px))}
+#mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:9px;text-align:center;min-height:0}
+#who{font-size:18px;font-weight:700;color:var(--blue)}#en{font-size:23px;line-height:1.3;text-wrap:balance}#ar{font-size:clamp(30px,9.400vw,48px);line-height:1.45;font-weight:700;text-wrap:balance}#la{font-size:23px;font-weight:500}#hint{font-size:17px;color:var(--soft)}
+#gap{height:2px;width:150px;margin:10px auto 0;background:#0d274026}#gap i{display:block;height:100%;background:var(--blue);transform-origin:left}
+#foot{font-size:16px;text-align:center;color:var(--soft);min-height:26px}
+#who:empty,#en:empty,#ar:empty,#la:empty,#hint:empty{display:none}
+#end{position:fixed;inset:0;background:var(--wall);overflow:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}#end .top{position:relative;height:34vh;overflow:hidden}#end .top .shot{object-position:50% 40%}#in{max-width:560px;margin:auto;padding:22px 24px 0}#in h1{font-size:36px}#in h2{font-size:24px;margin-top:30px}#in p{margin-top:6px}
+.line{border-block:1px solid #0d274033;padding:14px 0;margin-top:12px;text-align:center}.line .ar{font-size:33px;line-height:1.5;font-weight:700}.line .la{font-size:21px;font-weight:500}
+.go{display:block;width:100%;background:var(--blue);color:#fff;font-weight:700;min-height:54px;margin-top:14px;padding:0 16px}.txt{text-decoration:underline;text-underline-offset:4px;padding:0;margin-top:10px;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cap{max-width:none}#front .more b,.who b{display:block}#cap h1{font:700 40px/1.2 "El Messiri",sans-serif}#cap p{margin-top:2px!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.who{background:#fff;color:var(--blue);padding:12px 16px;text-align:start;min-height:84px}.who b{font:700 27px/1.2 "El Messiri",sans-serif}.who span{font:600 19px/1.4 "El Messiri",sans-serif}
+.more{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;gap:10px;margin-top:10px}.more button{text-align:start;display:flex;flex-direction:column;padding:10px 0;color:#fff;border-top:1px solid #ffffff8c;line-height:1.3}.more span{font-size:16px}
+#toset{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));right:14px;color:#fff;font-weight:700;padding:0 10px;text-shadow:0 1px 6px #000}#sf{padding:14px 24px;overflow:auto}#sf label{display:block;margin-top:16px;font-weight:700}#sf select{display:block;width:100%;font:inherit;font-weight:400;padding:12px 8px;margin-top:4px;border:1px solid #4c6075;border-radius:0;background:#fff;color:var(--ink)}.vv{display:grid;grid-template-columns:1fr 1fr;gap:12px}#sf input{display:block;width:100%;font:inherit;font-weight:400;padding:12px;margin-top:4px;border:1px solid #4c6075;border-radius:0;background:#fff;color:var(--ink)}#sr{margin-top:14px;font-weight:700}.sm{margin-top:18px!important;color:var(--soft);font-size:16px}
+#chat,#set,#book{position:fixed;inset:0;background:var(--wall);display:flex;flex-direction:column}#chat{height:100dvh}
+#ch{position:relative;height:23vh;flex:none;overflow:hidden;color:#fff;transition:height .25s}#ch .shot{object-position:50% 34%}#chat.kb #ch{height:104px}#ch::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a1826a6,#0a182600 45%,#0a1826cc)}
+.cbar{position:absolute;z-index:1;inset:0 0 auto;display:flex;justify-content:space-between;padding:calc(4px + env(safe-area-inset-top,0px)) 14px 0}.cbar button{font-weight:700;padding:0 10px}
+#cn{position:absolute;z-index:1;inset:auto 24px 10px;display:flex;align-items:baseline;gap:12px}#cn h2{font-size:28px}#cst{font-size:16px}
+#log{flex:1;overflow:auto;padding:18px 24px;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}#log>:first-child{margin-top:auto}
+.they{width:100%}.they .la{font-size:23px;line-height:1.35;font-weight:700}.they .ar{font-size:22px;color:var(--blue);line-height:1.6;text-align:start}.they .en{color:var(--soft)}.help{border-inline-start:3px solid var(--blue);padding-inline-start:12px;margin-top:8px}
+.they .acts{display:flex;gap:18px}.acts button{color:var(--blue);font-weight:700;font-size:16px;min-height:44px}.me{align-self:flex-end;max-width:86%;text-align:end;color:var(--soft);font-size:20px;overflow-wrap:anywhere}.sys{color:var(--soft);font-size:17px}
+.fix{border-top:1px solid #0d274033;padding:12px 0}.fix p{margin:0}.fix .bt{font-size:22px;font-weight:700}.fix s{color:var(--soft)}
+#cf{flex:none;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #0d274026}#cf .row{display:flex;gap:8px;align-items:flex-end}#ct{flex:1;font:inherit;font-size:19px;line-height:1.35;padding:12px;border:1px solid #4c6075;background:#fff;color:var(--ink);resize:none;min-height:52px;max-height:120px;border-radius:0}#mic,#snd{background:var(--blue);color:#fff;font-weight:700;min-height:52px;padding:0 18px}#mic.on{background:#0d2740}#ctip{font-size:16px;color:var(--soft);margin-top:6px}#ctip:empty{display:none}
+#lang{display:flex;align-items:center;gap:4px;font-size:16px;color:var(--soft)}#lang button{padding:0 9px;min-height:44px}#lang button[aria-pressed=true]{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.bbar{padding:calc(6px + env(safe-area-inset-top,0px)) 20px 0;display:flex;align-items:center;gap:14px}.bbar button{color:var(--blue);font-weight:700}.bbar h1{font-size:26px}#q{margin:8px 20px 10px;font:inherit;font-size:18px;padding:12px;border:1px solid #4c6075;background:#fff;color:var(--ink);border-radius:0;-webkit-appearance:none;flex:none}
+#blist{overflow:auto;padding:0 20px calc(30px + env(safe-area-inset-bottom,0px));flex:1}#blist h2{font-size:22px;margin:24px 0 4px}.w{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;width:100%;text-align:start;border-top:1px solid #0d274026;padding:11px 0;align-items:baseline}.w .la{font-weight:700;font-size:21px}.w .ar{font-size:21px;color:var(--blue)}.w small{grid-column:1/-1;font-size:17px;color:var(--soft)}.w.lg{grid-template-columns:minmax(0,1fr)}.v{display:block;color:inherit;text-decoration:none;border-top:1px solid #0d274026;padding:14px 0}.v b{color:var(--blue);font-size:20px;text-decoration:underline;text-underline-offset:4px}.v span{display:block;color:var(--soft)}.wl{display:inline-block;padding:4px 0 14px;color:var(--blue);font-size:16px}.gr{padding:4px 0 8px}.gr p{margin-top:8px}
+@media(min-width:800px){#front,#talk,#chat,#book{inset:0 calc(50% - 240px)}body{background:#dfe6ea}}
+</style>
+<section id="front"><img class="shot" id="under" src="sea.jpg" alt=""><img class="shot" id="dp" src="door1.jpg" alt="A blue door in Sidi Bou Said"><div id="cap"><h1>Bab Tounsi</h1><p id="hello">Who do you feel like talking to?</p>
+<div class="two"><button class="who" data-p="ines"><b>Ines</b><span lang="ar">إيناس</span></button><button class="who" data-p="younes"><b>Younes</b><span lang="ar">يونس</span></button></div>
+<div class="more"><button id="door"><b>Warm up</b><span id="sub"></span></button><button id="tobook"><b>Phrase book</b><span>Words you forgot</span></button><button id="towatch"><b>Watch</b><span>Real Tunisians</span></button></div></div><button id="toset">Set up</button></section>
+<section id="set" hidden><div class="bbar"><button id="sx">Back</button><h1>Set up</h1></div><form id="sf"><p>Do this once. Everything here stays saved on this phone.</p><label>Your first name<input id="n1" autocomplete="off"></label><label>A little about you, so they know you<input id="n2" autocomplete="off" placeholder="Where you live, what you do, what you like"></label><label>Tapra key, for the Tunisian voices<input id="k0" type="password" autocomplete="off"></label><div class="vv"><label>Ines sounds like<select id="vi"><option value="ines">Ines</option><option value="sarra">Sarra</option><option value="rim">Rim</option><option value="zeineb">Zeineb</option><option value="mariem">Mariem</option></select></label><label>Younes sounds like<select id="vy"><option value="youssef">Youssef</option><option value="karim">Karim</option><option value="anis">Anis</option><option value="hamza">Hamza</option><option value="mehdi">Mehdi</option><option value="walid">Walid</option></select></label></div><p id="bal" class="sm" style="margin-top:6px!important"></p><label>Azure Speech key, for listening<input id="k1" type="password" autocomplete="off"></label><label>Azure region<input id="k2" placeholder="canadacentral" autocapitalize="none" autocomplete="off"></label><label>Gemini key<input id="k3" type="password" autocomplete="off"></label><button class="go">Save and say hello</button><p id="sr" role="status"></p><p class="sm">What you say goes to Microsoft to be heard and to Google for the reply, and their lines go to Tapra or Microsoft to be spoken. On Google’s free level it may be used to improve their products, so leave out anything private.</p></form></section>
+<section id="chat" hidden><div id="ch"><img class="shot" id="chp" src="sea.jpg" alt=""><div class="cbar"><button id="cx">Leave</button><button id="cend">Go over my mistakes</button></div><div id="cn"><h2 id="cname"></h2><p id="cst" role="status"></p></div></div>
+<div id="log" aria-live="polite"></div><form id="cf"><div id="lang" hidden><span>I’m speaking</span><button type="button" data-g="ar-TN">Tunisian</button><button type="button" data-g="fr-FR">French</button><button type="button" data-g="en-GB">English</button></div><div class="row"><label class="vh" for="ct">Say something</label><textarea id="ct" rows="1" placeholder="Say something" enterkeyhint="send"></textarea><button id="mic" type="button">Speak</button><button id="snd" hidden>Send</button></div><p id="ctip"></p></form></section>
+<section id="book" hidden><div class="bbar"><button id="bx">Back</button><h1 id="bt">Phrase book</h1></div><label class="vh" for="q">Search</label><input id="q" type="search" placeholder="Search in English, French or Tunisian" autocomplete="off"><div id="blist"></div></section>
+<section id="talk" hidden><div id="view"><img class="shot" id="sea" src="sea.jpg" alt="The sea from a café terrace in Sidi Bou Said"><img class="shot" id="near" src="door1.jpg" alt=""><div id="bar"><button id="stop">Leave</button><button id="hold">Pause</button></div><div id="dots"><i></i></div></div>
+ <div id="say"><div id="mid"><p id="who"></p><p id="en"></p><p id="ar" class="ar" lang="ar" dir="rtl"></p><p id="la"></p><p id="hint"></p><div id="gap"><i></i></div></div><p id="foot"></p></div></section>
+<section id="end" hidden></section>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let L=[],W=[],st={n:0,cards:{},last:'',about:[],slips:[],mine:[],life:{ines:[],younes:[]}},run=0,held=false,wake=null,tts=null,ref=null,ask1=null,other=false;
+try{st={...st,...JSON.parse(localStorage.derja||'{}')};other=!!localStorage.other}catch{}
+const pad=n=>String(n).padStart(2,'0'),day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const keep=()=>{try{localStorage.derja=JSON.stringify(st)}catch{}ref?.set(st).catch(()=>{})};
+const front=()=>{const l=L[st.n%L.length];if(!l)return;const d='door'+(st.n%3+1)+'.jpg';$('#dp').src=$('#near').src=d;$('#sub').textContent=l.t;const h=st.about.length?'Aslema! Who do you feel like talking to?':'Who do you feel like talking to?';$('#hello').textContent=h};
+
+/* voice: Claude's or the phone's own, whichever is there */
+const dev=(c)=>{try{const v=speechSynthesis.getVoices();for(const p of c==='ar'?['ar-tn','ar']:c==='fr'?['fr-fr','fr']:['en-gb'])for(const o of v)if(o.lang.replace('_','-').toLowerCase().startsWith(p))return o}catch{}};
+const device=(t,c,r)=>new Promise(ok=>{const v=dev(c);if(!v)return ok(false);const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=r;u.onend=()=>ok(true);u.onerror=()=>ok(false);setTimeout(()=>ok(true),2500+t.length*170);speechSynthesis.speak(u)});
+const claudeV=async(t,c,r)=>{if(!tts)return false;try{await tts.speak(t,{language:c,rate:r});return true}catch(e){return e?.code==='stopped'||e?.code==='viewer_stopped'}};
+const say=async(t,c,r=1)=>{if(!t)return;const a=[claudeV,device];if(await a[0](t,c,r)||await a[1](t,c,r))return;mute=true;await sleep(900+t.length*55)};
+/* English is a recorded British voice; the Tunisian lines use a recording too wherever tn/ holds one */
+ const au=new Audio();let tn={};fetch('tn/list.json').then(r=>r.ok?r.json():{}).then(j=>tn=j).catch(()=>{});
+ const clip=u=>new Promise(ok=>{let d=0;const f=v=>{if(!d){d=1;clearTimeout(z);ok(v)}},z=setTimeout(()=>f(false),14000);au.onended=()=>f(true);au.onerror=()=>f(false);au.onpause=()=>{if(!au.ended)setTimeout(()=>au.paused&&f(true),400)};au.src=u;au.play().catch(()=>f(false))});
+ const en=async(k,t)=>{if(!await clip('en/'+k+'.mp3'))await say(t,'en')},arb=async(k,t,r)=>{if(tn[k]&&await clip('tn/'+tn[k]))return;await say(t,'ar',r)};
+let mute=false;const hush=()=>{try{speechSynthesis.cancel()}catch{}try{au.pause()}catch{}try{tts?.stop()}catch{}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const live=async(id)=>{while(held&&id===run)await sleep(150);if(id!==run)throw 0};
+
+const put=(o)=>{$('#talk').classList.toggle('you',!!o.you);for(const k of['who','en','ar','la','hint','foot'])$('#'+k).textContent=o[k]||'';$('#gap').hidden=!o.gap};
+/* your turn: a quiet space long enough to say it, twice as long the first time it has to come from memory */
+async function turn(id,ms){const b=$('#gap i');for(let t=0;t<ms;t+=100){await live(id);b.style.transform=`scaleX(${1-t/ms})`;await sleep(100)}}
+async function lesson(){const id=++run,li=st.n%L.length,l=L[li],miss=new Set();held=false;mute=false;$('#hold').textContent='Pause';let k=0;
+ const due=Object.entries(st.cards).filter(([c,v])=>v.due<=day()&&+c.split('-')[0]!==li).sort((a,b)=>a[1].due<b[1].due?-1:1).slice(0,3).map(([c])=>c);
+ const back=[...[2,0,4,1,3].map(i=>li+'-'+i)];due.forEach((c,i)=>back.splice(i*2+1,0,c));const total=l.l.length+back.length+l.c.length,tick=()=>$('#dots i').style.width=100*(++k)/total+'%';$('#dots i').style.width=0;
+ let now=null;$('#mid').onclick=()=>{if(now&&!miss.has(now)){miss.add(now);$('#foot').textContent='It will come back sooner.'}};
+ try{wake=await navigator.wakeLock?.request('screen').catch(()=>null)}catch{}
+ try{await sleep(700);await live(id);
+  for(const[xi,x]of l.l.entries()){const ck=li+'-'+xi,show={en:x[1],ar:x[2],la:x[4],hint:x[5]};put({who:'Listen',...show});await en(ck+'m',x[1]);await live(id);await sleep(350);await arb(ck,x[3],.8);await live(id);
+   put({who:'Your turn, out loud',you:1,gap:1,...show});await turn(id,2200+x[4].length*75);put({who:'Listen again',...show});await arb(ck,x[3],.95);await live(id);await sleep(500);tick()}
+  put({who:'Now from memory',en:'I’ll set the scene. You say it.'});await en('mem','Now from memory. I’ll set the scene, you say it.');await live(id);
+  for(const c of back){const[a,b]=c.split('-').map(Number),x=L[a]?.l[b];if(!x)continue;now=c;put({who:'Say it in Tunisian',you:1,gap:1,en:x[0],foot:'Didn’t come? Tap anywhere, or do nothing.'});await en(c+'s',x[0]);await live(id);await turn(id,2800+x[4].length*95);
+   put({who:'',en:x[1],ar:x[2],la:x[4],foot:miss.has(c)?'It will come back sooner.':'Didn’t come? Tap anywhere, or do nothing.'});await arb(c,x[3],.9);await live(id);await sleep(900);tick()}
+  now=null;put({who:'A friend is talking to you',en:'Answer in Tunisian.'});await en('friend','Last bit. A friend is talking to you. Answer in Tunisian.');await live(id);
+  for(const q of l.c){const x=l.l[q[4]];put({who:'Your friend',ar:q[0],la:q[2]});await say(q[1],'ar',.9);await live(id);put({who:'Answer',you:1,gap:1,ar:q[0],la:q[2],hint:q[3]});await turn(id,4200+x[4].length*80);put({who:'You could say',en:x[1],ar:x[2],la:x[4]});await arb(li+'-'+q[4],x[3],.9);await live(id);await sleep(900);tick()}
+  const G=[1,3,7,16,35];for(const c of back){const o=st.cards[c]||{b:-1},b=miss.has(c)?0:Math.min(4,o.b+1);st.cards[c]={b,due:day(G[b])}}st.n++;st.last=day();keep();finish(l);await say('يَعْطِيكْ الصَّحَّة','ar',.9)
+ }catch(e){if(e!==0)throw e}finally{if(id===run){wake?.release?.().catch(()=>{});wake=null}}}
+function finish(l){const x=l.l[l.use];$('#talk').hidden=true;$('#end').hidden=false;$('#end').scrollTop=0;$('#end').innerHTML=`<div class="top"><img class="shot" src="sea.jpg" alt=""></div><div id="in"><h1>Ya3tik es-sa77a</h1><p>That’s today done. God give you health.</p>
+ <h2>Use this one today</h2><div class="line"><p class="ar" lang="ar" dir="rtl">${esc(x[2])}</p><p class="la">${esc(x[4])}</p><p>${esc(x[1])}</p></div><button class="go" data-c="${esc(x[4])}">Copy it for a friend</button>
+ <h2>Now say it to someone</h2><div class="two"><button class="go" data-p="ines">Talk to Ines</button><button class="go" data-p="younes">Talk to Younes</button></div>
+ ${mute?'<p style="margin-top:24px"><b>There was no sound.</b> This phone didn’t offer the app a voice, so the lesson ran silently.</p>':``}
+ <p style="margin-top:28px;color:var(--soft);font-size:16px">3 is ع, 7 is ح and 9 is ق, the way Tunisians text. The voices are computer voices made for Tunisian, from Tapra or Microsoft.</p><button class="go" id="home">Done</button><p style="margin-top:26px;color:var(--soft);font-size:15px">Photographs of Sidi Bou Said by <a href="https://commons.wikimedia.org/wiki/Category:Photographs_by_Mstyslav_Chernov" target="_blank" rel="noopener" style="color:inherit">Mstyslav Chernov</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 3.0</a>, cropped.</p></div>`}
+const home=()=>{run++;hush();$('#talk').hidden=$('#end').hidden=$('#chat').hidden=$('#book').hidden=true;stopMic();$('#front').hidden=false;$('#front').classList.remove('open');front()};
+$('#door').onclick=async()=>{if(!L.length)return;$('#front').classList.add('open');prime();await sleep(matchMedia('(prefers-reduced-motion:reduce)').matches?0:1450);$('#front').hidden=true;$('#talk').hidden=false;put({who:L[st.n%L.length].t});lesson()};
+$('#stop').onclick=home;$('#hold').onclick=()=>{held=!held;$('#hold').textContent=held?'Carry on':'Pause'};
+$('#end').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='home')return home();if(b.dataset.p){$('#end').hidden=true;return meet(b.dataset.p)}if(b.dataset.c){try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Press and hold the words to copy them'}}};
+try{speechSynthesis.getVoices()}catch{}
+const prime=()=>{au.src='en/hush.mp3';au.play().catch(()=>{})};
+
+/* ---------- Younes and Ines ---------- */
+const P={ines:{n:'Ines',v:'airy',who:'a woman of 21 from La Marsa, near Tunis. Quick, curious, sarcastic in a warm way. Studies architecture, loves films, drinks too much coffee, always asks the nosy follow-up question.'},younes:{n:'Younes',v:'rounded',who:'a man of 22 from Bab Souika in Tunis. Relaxed, jokes around, exaggerates his stories, football every week, supports Espérance, cooks badly and is proud of it.'}};
+let who='ines',msgs=[],slips=[],busy=false,cid=0,rec=null,recOn=false,noMic=!(window.SpeechRecognition||window.webkitSpeechRecognition),tongue='ar-TN',hands=false,ctl=null,dt=0,turns=0;
+const stat=t=>$('#cst').textContent=t;
+const rules=()=>{const p=P[who],l=L[st.n%L.length],d=new Date();return `You are ${p.n}, ${p.who} You are on a call with a friend${BT.get('nm')?', '+BT.get('nm')+',':''} who is getting his Tunisian back. ${BT.get('me')?'He says about himself: '+BT.get('me'):''} You are a made-up character in his practice app; if he sincerely asks whether you are real, say plainly that you are an AI. Friendly, never romantic.
+
+It is ${d.toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} for him.
+WHAT YOU KNOW ABOUT HIM: ${st.about.join(' | ')||'nothing yet, so get to know him'}
+WHAT YOU HAVE TOLD HIM ABOUT YOURSELF (stay consistent, build on it): ${st.life[who].join(' | ')||'nothing yet'}
+MISTAKES HE MADE BEFORE (steer the talk so he gets to use these again, without saying so): ${st.slips.slice(-8).map(x=>`"${x.said}" should be "${x.better}"`).join(' | ')||'none yet'}
+Lines he practised lately, use them when they fit: ${l?l.l.map(x=>x[4]).join(' / '):''}
+
+HOW YOU TALK
+- Like a real person on the phone: first react to what he actually said (surprise, teasing, "behi!", "bravo, hakka", "ya bouguelb"), share a bit of your own day or opinion, then usually ask one thing. One to three SHORT sentences. Never a lecture, list or quiz.
+- You are 21 and talking to a mate, not presenting the news: loose, quick, unfinished sentences, fillers like "ya weldi", "wallah", "mela", "yezzi 3ad". Never polite or formal phrasing.
+- Everyday Tunis Derja only. Never standard Arabic, Egyptian, Levantine, Algerian or Moroccan words. Use barcha, tawwa, chnowa, win, 3lech, kifech, n7eb, bech for the future, ma...ch for not, 9a3ed for right now, famma, zeda, ama, mela, yezzi, enti for "you". Mix French in as Tunisians do ("ça va", "d'accord", "le weekend", "normal").
+- His Tunisian is basic, so use common words, and get a little harder only as he does.
+- Talk about real life: his break, family, friends, food, football, studies, the cold, plans. Remember what he told you and bring it up. Do not assume anything about his friends or family that he has not said.
+- If you are not sure a phrase is truly Tunisian, use a simpler one.
+
+HELPING HIM
+- His words come from speech recognition, so spelling, script and an odd word may be the machine's fault. Never correct spelling or accent. If a word makes no sense, ask what he meant.
+- He may switch to French or English when stuck. Understand it, and use "help" to hand him the Tunisian line for what he wanted to say, and ask him to say it.
+- A small slip whose meaning is clear: don't stop him. Reply naturally with the right form in your answer and put it in "slip".
+- If he says something correct but no Tunisian would say it that way, push him now and then, like a friend: in "help", "We'd say ... Say it like that." Not on two turns in a row.
+- If his meaning is lost, ask at once in "help" whether he meant this or that.
+- If he tells you he doesn't understand, "help" explains your last line in simple words, and you say an easier version.
+- "help" is in English, or in French if he is using French. Never in Arabic only. At most two short sentences.
+
+ANSWER WITH ONE JSON OBJECT AND NOTHING ELSE:
+{"la":"what you say, in Tunisian chat spelling (3 7 9)","ar":"the same words in Arabic script with short vowels marked only where Tunisians say them; ${BT.get('tp')?'French words kept in French spelling':'French words written in Arabic letters'}","en":"what it means in English","mood":"happy, surprised, sad, angry, whisper, or empty; usually empty, use one only when the line really carries it","help":"" ,"help_lang":"en or fr","slip":null or {"said":"his words","better":"the Tunisian way, chat spelling","why":"one short sentence in English or French"},"remember":["new lasting facts about him or people he names, short English, or empty; never health, money, religion, or anything he would not want written down; first names only"],"me":["new facts you just made up about yourself, or empty"]}`};
+const parse=t=>{const m=t.match(/\{[\s\S]*\}/);if(!m)throw{code:'shape'};const o=JSON.parse(m[0]);if(!o.la)throw{code:'shape'};return o};
+const add=(html,c)=>{const d=document.createElement('div');d.className=c;d.innerHTML=html;$('#log').append(d);$('#log').scrollTop=1e6;return d};
+const heard=async(o,id)=>{if(id!==cid)return;stat('Speaking');if(o.help){const g=/fr/.test(o.help_lang||'')?'fr':'en';await say(o.help,g)}if(id!==cid)return;await voice(o.ar||o.la,1,o.mood);if(BT.down==='empty'&&!BT.told){BT.told=1;add('The Tapra credit has run out, so this is Microsoft’s voice for now.','sys')}};
+const voice=async(t,r,mood)=>{if(tts){try{await tts.speak(t,{language:'ar',rate:r,voice:P[who].v,mood});return}catch(e){if(/stopped/.test(e?.code||''))return}}if(!await device(t,'ar',r))mute=true};
+const trim=(a,n)=>a.slice(-n),mix=(a,b,n)=>trim([...a,...(Array.isArray(b)?b:[]).filter(x=>typeof x==='string'&&x.trim()&&!a.includes(x)).map(x=>x.slice(0,160))],n);
+async function turnOf(first){const id=cid;busy=true;stopMic();$('#mic').disabled=$('#snd').disabled=true;stat(first?'Picking up…':'Thinking…');
+ try{if(!ask1)ask1=await window.claude?.use?.('sample');if(!ask1)throw{code:'none'};
+  ctl=new AbortController();const hist=trim(msgs,24);while(hist[0]?.role==='assistant')hist.shift();
+  const input=[{role:'user',content:rules()+(first?'\n\nHe just called you. Pick up and greet him the way a friend would'+(st.life[who].length||st.about.length>6?', bringing up something you already know about him if it fits':'')+'.':'\n\nThe conversation so far follows. Answer his last line.')},...(first?[]:[{role:'assistant',content:'OK'},...hist])];
+  const r=await ask1(input,{cache:false,signal:ctl.signal});if(id!==cid)return;const o=parse(r.text);
+  msgs.push({role:'assistant',content:JSON.stringify({la:o.la,help:o.help||''})});if(!first)turns++;
+  if(o.slip?.better){const x={said:String(o.slip.said||'').slice(0,160),better:String(o.slip.better).slice(0,160),why:String(o.slip.why||'').slice(0,240),d:day()};slips.push(x);st.slips=trim([...st.slips.filter(y=>y.better!==x.better),x],40)}
+  st.about=mix(st.about,o.remember,40);st.life[who]=mix(st.life[who],o.me,25);if(turns>=3)st.last=day();keep();
+  const el=add(`<p class="la">${esc(o.la)}</p><p class="ar" lang="ar" dir="rtl">${esc(o.ar)}</p>${o.help?`<p class="help">${esc(o.help)}</p>`:''}<p class="en" hidden>${esc(o.en)}</p><div class="acts"><button data-a="m">Meaning</button><button data-a="r">Again</button><button data-a="k">Save it</button></div>`,'they');el._o=o;
+  busy=false;$('#mic').disabled=$('#snd').disabled=false;await heard(o,id);if(id!==cid)return;stat('Your turn');if(hands&&!busy)startMic()
+ }catch(e){if(id!==cid)return;busy=false;$('#mic').disabled=$('#snd').disabled=false;stat('');const c=e?.code;if(c==='shape'&&!first&&!e.again){add('That came out muddled. Say it once more.','sys');msgs.pop();return}
+  add(c==='none'||c==='not_granted'?'The connection isn’t set up yet. Go back and open Set up.':c==='key'?'Google didn’t accept that key. Check it under Set up.':c==='rate_limited'?'Too many messages for the moment. Give it a few minutes.':'The line dropped. Say it again.','sys');if(!first)msgs.pop()}}
+function said(t){t=t.trim();if(!t||busy)return;clearTimeout(dt);hush();$('#ct').value='';size();add(esc(t),'me');msgs.push({role:'user',content:t});turnOf(false)}
+function meet(p){if(!BT.ready())return setup();prime();if(tts)tts.speak(' ',{}).catch(()=>{});who=p;cid++;msgs=[];slips=[];turns=0;busy=false;hands=!noMic;$('#front').hidden=true;$('#chat').hidden=false;$('#log').innerHTML='';$('#cname').textContent=P[p].n;$('#chp').src=p==='ines'?'sea.jpg':'door2.jpg';ways();turnOf(true)}
+/* he hears the fixes and sees them */
+async function review(){if(busy)return;const id=++cid;hush();stopMic();hands=false;if(!slips.length){add(turns?'Nothing to fix this time. You were understood all the way through.':'Talk a little first, then come back here.','sys');stat('Your turn');return}
+ const f=slips.slice(-4);slips=[];add('<h2>Say these once more</h2>'+f.map(x=>`<div class="fix"><p><s>${esc(x.said)}</s></p><p class="bt">${esc(x.better)}</p><p>${esc(x.why)}</p></div>`).join('')+'<p class="sys">They’re saved in your phrase book, and they’ll come up again next time.</p>','they');
+ stat('Going over it');for(const x of f){if(id!==cid)return;const g=/[éèêàùçœ]|\b(le|la|les|on|pas|dit|plutôt)\b/i.test(x.why)?'fr':'en';await say(x.why,g);if(id!==cid)return;await voice(x.better,.8);await sleep(2600)}if(id===cid)stat('Your turn')}
+
+/* speaking: the browser's own listening where there is one, the keyboard's microphone in the Claude app */
+const ways=()=>{$('#lang').hidden=noMic||!BT.one;$('#mic').hidden=noMic;$('#snd').hidden=!noMic;$('#ctip').textContent=noMic?'Tap the box, then the microphone on your keyboard, and talk. It sends itself when you stop.':'';document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===tongue))};
+function stopMic(){recOn=false;try{rec?.abort()}catch{}rec=null;$('#mic').classList.remove('on');$('#mic').textContent='Speak'}
+function startMic(){if(busy||recOn||noMic)return;hush();const R=window.SpeechRecognition||window.webkitSpeechRecognition,r=rec=new R();let fin='';r.lang=tongue;r.interimResults=true;r.continuous=false;
+ r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;$('#ct').value=t;fin=e.results[e.results.length-1].isFinal?t:''};
+ r.onerror=e=>{if(/not-allowed|service-not|audio-capture/.test(e.error)){noMic=true;hands=false;stopMic();ways();$('#ct').focus()}};
+ r.onend=()=>{if(rec!==r)return;stopMic();const t=fin||$('#ct').value;if(t.trim())said(t);else if(!noMic){hands=false;stat('Tap Speak when you’re ready')}};
+ try{r.start();recOn=true;hands=true;$('#mic').classList.add('on');$('#mic').textContent='Listening';stat('Listening')}catch{noMic=true;ways()}}
+const size=()=>{const t=$('#ct');t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight+2)+'px'};
+$('#mic').onclick=()=>{if(recOn){hands=false;try{rec.stop()}catch{}}else startMic()};
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b){tongue=b.dataset.g;ways()}};
+$('#cf').onsubmit=e=>{e.preventDefault();said($('#ct').value)};
+/* dictated words arrive several letters at a time; typed ones don't, and are never sent for him */
+$('#ct').oninput=e=>{size();if(!noMic)$('#snd').hidden=!$('#ct').value;clearTimeout(dt);const chunk=(e.data||'').trim().length>1||/dictation|replacement/i.test(e.inputType||'');if(chunk&&noMic)dt=setTimeout(()=>said($('#ct').value),3000)};
+$('#ct').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();said($('#ct').value)}};
+$('#ct').onfocus=()=>{hush();if(matchMedia('(pointer:coarse)').matches)$('#chat').classList.add('kb')};$('#ct').onblur=()=>$('#chat').classList.remove('kb');
+$('#log').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const o=b.closest('.they')._o;if(b.dataset.a==='m'){const p=b.closest('.they').querySelector('.en');p.hidden=!p.hidden}else if(b.dataset.a==='r'){hush();voice(o.ar||o.la,.75)}else{mine([o.en,'',o.la,o.ar]);b.textContent='Saved'}};
+const setup=()=>{$('#front').hidden=true;$('#set').hidden=false;$('#n1').value=BT.get('nm');$('#n2').value=BT.get('me');$('#k0').value=BT.get('tp');$('#vi').value=BT.get('vi')||'ines';$('#vy').value=BT.get('vy')||'youssef';$('#bal').textContent=BT.get('tp')&&BT.get('bal')?'Credit left: '+BT.get('bal')+' TND':'';$('#k1').value=BT.get('az');$('#k2').value=BT.get('rg');$('#k3').value=BT.get('gm');$('#sr').textContent=''};
+BT.solo=()=>{BT.one=true;ways()};$('#toset').onclick=setup;$('#sx').onclick=()=>{$('#set').hidden=true;home()};
+$('#sf').onsubmit=async e=>{e.preventDefault();const m=$('#sr');BT.put('nm',$('#n1').value.trim());BT.put('me',$('#n2').value.trim());BT.put('tp',$('#k0').value.trim());BT.put('vi',$('#vi').value);BT.put('vy',$('#vy').value);BT.put('az',$('#k1').value.trim());BT.put('rg',$('#k2').value.trim().toLowerCase().replace(/\s/g,''));BT.put('gm',$('#k3').value.trim());m.textContent='Checking the voices…';
+ try{await tts.speak('عسلامة! آنا إيناس.',{language:'ar',voice:'airy',strict:1});await tts.speak('وآنا يونس. شنيّة الأحوال؟',{language:'ar',voice:'rounded',strict:1});if(BT.get('tp'))await BT.make('مرحبا','ar-TN-ReemNeural',1)}catch(x){m.textContent=x.code==='tapra'?({key:'Tapra didn’t accept that key.',empty:'That Tapra account has no credit left.',network:'Couldn’t reach Tapra from this browser. Tell Claude.',busy:'Tapra is busy. Try again in a minute.'})[x.why]:'The Tunisian voices didn’t answer. Check the Azure key and region.';return}
+ m.textContent='Voices work. Checking the replies…';try{await BT.sample('Reply with {"ok":true}');m.textContent='All set. Go back and tap Ines or Younes.'}catch(x){m.textContent=x.code==='key'?'Google didn’t accept that key.':x.code==='rate_limited'?'The Gemini key works, but it’s busy right now. Try again in a minute.':'Couldn’t reach Google. Check the key and your connection.'}};
+const leave=()=>{cid++;ctl?.abort();clearTimeout(dt);busy=false;hands=false;home()};
+$('#cx').onclick=leave;$('#cend').onclick=review;
+document.querySelectorAll('.who').forEach(b=>b.onclick=()=>meet(b.dataset.p));
+
+/* ---------- phrase book ---------- */
+const mine=x=>{if(!st.mine.some(y=>y[2]===x[2])){st.mine=trim([...st.mine,x],200);keep()}};
+const plain=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'').replace(/[’']/g,"'");
+let shown=[];
+const K=`<div class="gr"><p><b>Reading the numbers</b><br>3 is ع, the deep sound at the start of 3ayla, family.<br>7 is ح, a breathy h, as in 7lib, milk.<br>9 is ق, a k from the back of the throat, as in 9ahwa, coffee.<br>5 or kh is خ, as in khobz, bread. gh is غ, as in ghodwa, tomorrow.</p></div>`;
+const row=x=>{shown.push(x);return `<button class="w${String(x[2]).length>24?' lg':''}" data-i="${shown.length-1}"><span class="la">${esc(x[2])}</span><span class="ar" lang="ar" dir="rtl">${esc(x[3])}</span><small>${esc(x[0])}${x[1]?', '+esc(x[1]):''}</small></button>`};
+const G=`<h2>How it fits together</h2><div class="gr"><p><b>I, you, he, she, we</b><br>na3mel, ta3mel, ya3mel, ta3mel, na3mlou: I do, you do, he does, she does, we do. The start tells you who.</p><p><b>Already happened</b><br>3melt, 3mel, 3melna: I did, he did, we did. Now the end tells you who.</p><p><b>Not</b><br>Wrap the verb in ma and ch: na3ref, I know; ma na3refch, I don’t know.</p><p><b>Going to</b><br>Put bech first: bech nemchi, I’m going to go.</p><p><b>Right now</b><br>Put 9a3ed first: 9a3ed nekel, I’m eating.</p><p><b>I have, I had</b><br>3andi, kont 3andi. You have is 3andek.</p><p><b>My, your</b><br>-i and -ek: dari, my house; darek, your house.</p></div>`;
+function book(){const q=plain($('#q').value.trim());shown=[];const hit=x=>!q||x.some(y=>plain(y).includes(q)),sec=(t,a)=>{a=a.filter(hit);return a.length?`<h2>${esc(t)}</h2>`+a.map(row).join(''):''};
+ let h=sec('Saved by you',[...st.mine].reverse());h+=sec('Your fixes',[...st.slips].reverse().map(x=>[x.why,'',x.better,'']));h+=W.map(([t,a])=>sec(t,a)).join('')+L.map(l=>sec('Lines: '+l.t,[...l.l.map(x=>[x[1],'',x[4],x[2]]),...l.c.map(c=>[c[3],'',c[2],c[0]])])).join('');
+ if(q)h=`${h||'<p style="padding:14px 0">Not in here yet.</p>'}<button class="go" id="askw">Ask Ines how to say “${esc($('#q').value.trim())}”</button><p id="askr" role="status" style="margin-top:10px"></p><a class="wl" target="_blank" rel="noopener" href="https://derja.ninja/search?search=${encodeURIComponent($('#q').value.trim())}&script=${/[\u0600-\u06ff]/.test(q)?'arabic':'english'}">Hear a recording on Derja Ninja, a Tunisian dictionary</a>`;
+ else h=K+h+G+(st.about.length?'<h2>What Younes and Ines remember</h2>'+st.about.map((x,i)=>`<div class="w" style="align-items:center"><span>${esc(x)}</span><button data-f="${i}" style="color:var(--blue);font-weight:700">Forget</button></div>`).join(''):'');
+ $('#blist').innerHTML=h}
+const V=[['Choufli Hal, first episode','https://www.youtube.com/watch?v=AWQHgAVkID4','The family sitcom everyone in Tunisia grew up on. Fast at first, very everyday.'],
+['More Choufli Hal','https://www.youtube.com/playlist?list=PLPx6HWQk-A0h5Og71MXJnosuUkE_oPoJB','A playlist of the episodes, 2005 to 2009.'],
+['Choufli Hal: Er-Relève','https://www.youtube.com/channel/UChbjf2dAJszc3BwqdepytTA','The same world as a 3D cartoon, with short new videos in Tunisian.'],
+['100 common Tunisian words','https://m.youtube.com/watch?v=37H-82LrXmk','Easy Arabic, slow and clear, with Arabic and English subtitles. Start here.'],
+['Easy Arabic','https://www.youtube.com/@EasyArabicVideos','Street interviews with subtitles. Look for the ones from Tunisia; others are from Egypt and Palestine.'],
+['Speak Tunisian Arabic, by Mongia','https://castbox.fm/channel/7380829','A podcast by a Tunisian teacher. Good with one AirPod in.'],
+['TMN Talks','https://open.spotify.com/show/69F7YTkltE7AqCYqJua2cc','Long, relaxed conversations between young Tunisians.']];
+$('#towatch').onclick=()=>{$('#front').hidden=true;$('#book').hidden=false;$('#q').hidden=true;$('#bt').textContent='Watch and listen';$('#blist').innerHTML='<p style="margin:6px 0 14px">Real people, real accents. Catch one line, then use it with Ines or Younes.</p>'+V.map(v=>`<a class="v" href="${v[1]}" target="_blank" rel="noopener"><b>${esc(v[0])}</b><span>${esc(v[2])}</span></a>`).join('');$('#blist').scrollTop=0};
+$('#tobook').onclick=()=>{prime();$('#q').hidden=false;$('#bt').textContent='Phrase book';$('#front').hidden=true;$('#book').hidden=false;$('#q').value='';book();$('#blist').scrollTop=0};$('#bx').onclick=home;$('#q').oninput=book;
+$('#blist').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){st.about.splice(+b.dataset.f,1);keep();return book()}
+ if(b.id==='askw'){const w=$('#q').value.trim();b.disabled=true;$('#askr').textContent='Asking…';try{if(!ask1)ask1=await window.claude?.use?.('sample');if(!ask1)throw 0;const o=parse((await ask1(`How does someone from Tunis say this in everyday Tunisian Derja (never standard Arabic): ${JSON.stringify(w)}? Answer with one JSON object only: {"en":"English meaning","fr":"French meaning","la":"Tunisian in chat spelling with 3 7 9","ar":"the same in Arabic script"}`)).text);mine([o.en||w,o.fr||'',o.la,o.ar||'']);book();$('#blist').scrollTop=0}catch{const r=$('#askr');if(r)r.textContent='That didn’t go through. Try again in a moment.';b.disabled=false}return}
+ if(b.dataset.i){hush();const x=shown[b.dataset.i];let k=null;L.forEach((l,i)=>l.l.forEach((y,j)=>{if(y[4]===x[2])k=i+'-'+j}));k?arb(k,L[+k.split('-')[0]].l[+k.split('-')[1]][3],.85):say(x[3]||x[2],'ar',.85)}};
+fetch('words.json').then(r=>r.json()).then(j=>W=j).catch(()=>{});
+
+fetch('lessons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{L=j;front()}).catch(()=>{$('#sub').textContent='The lessons didn’t load. Close this and open it again.'});
+window.claude?.use?.('tts').then(t=>tts=t).catch(()=>{});
+window.claude?.use?.('db').then(async db=>{if(!db)return;const r=db.doc('state/main'),s=await r.get();if(s.exists){const d=s.data();st={...st,...d,life:{ines:[],younes:[],...d.life}}}ref=r;if(!$('#front').hidden)front()}).catch(()=>{});
+}
+</script>
+</body></html>

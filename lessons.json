@@ -1,0 +1,72 @@
+[
+{"t":"On break","a":"في عطلة","use":1,"l":[
+["Tell a friend you're on break now.","I'm on break now.","آنا في عطلة توّة","آنا فِي عُطْلَة تَوَّة","Ana fi 3otla tawwa","tawwa: now"],
+["They ask where you are. You're at home with the family.","I'm at home with the family.","آنا في الدار مع العايلة","آنا فِي الدَّارْ مْعَ العَايْلَة","Ana fid-dar m3a l-3ayla","dar: home"],
+["You're not doing anything today.","I'm not doing anything today.","ما نعمل في شي اليوم","مَا نَعْمِلْ فِي شَيْ اليُومْ","Ma na3mel fi chay lyoum","na3mel: I do"],
+["You slept a lot.","I slept a lot.","رقدت برشا","رْقَدْتْ بَرْشَا","Rqadt barcha","barcha: a lot"],
+["You want to rest a little.","I want to rest a little.","نحب نرتاح شوية","نْحِبّْ نِرْتَاحْ شْوَيَّة","N7eb nerta7 chwaya","n7eb: I want"]],
+"c":[["وينك؟","وِينِكْ؟","Winek?","Where are you?",1],["شنوّة تعمل اليوم؟","شْنُوَّة تَعْمِلْ اليُومْ؟","Chnowa ta3mel lyoum?","What are you doing today?",4]]},
+{"t":"Catching up","a":"مع صاحبي","use":3,"l":[
+["Say hi, and ask how they are.","Hi! How are you?","عسلامة، شنوّة أحوالك؟","عَسْلَامَة، شْنُوَّة أَحْوَالِكْ؟","Aslema, chnowa a7welek?","aslema: hi"],
+["You're fine, thank God. Ask about them.","I'm fine, thank God. And you?","لاباس الحمد لله، وإنتي؟","لَابَاسْ الحَمْدُ لِلَّه، وْإِنْتِي؟","Labes, el 7amdoullah. W enti?","enti: you, for anyone"],
+["You haven't seen them for a long time.","I haven't seen you in ages.","عندي برشا ما شفتكش","عَنْدِي بَرْشَا مَا شُفْتِكْشْ","3andi barcha ma choftekch","ma … ch: not"],
+["Ask what they're doing now.","What are you doing now?","شنوّة تعمل توّة؟","شْنُوَّة تَعْمِلْ تَوَّة؟","Chnowa ta3mel tawwa?","chnowa: what"],
+["You missed them.","I missed you.","توحّشتك","تْوَحَّشْتِكْ","Twa77achtek","one word says it all"]],
+"c":[["عسلامة! لاباس؟","عَسْلَامَة! لَابَاسْ؟","Aslema! Labes?","Hi! All good?",1],["وينك؟ عندي برشا ما شفتكش!","وِينِكْ؟ عَنْدِي بَرْشَا مَا شُفْتِكْشْ!","Winek? 3andi barcha ma choftekch!","Where have you been? It's been ages!",4]]},
+{"t":"Out in the cold","a":"البرد","use":0,"l":[
+["It's very cold out.","It's very cold.","الدنيا باردة برشا","الدِّنْيَا بَارْدَة بَرْشَا","Ed-denya berda barcha","ed-denya: the world, the weather"],
+["You're going out now.","I'm going out now.","آنا خارج توّة","آنا خَارِجْ تَوَّة","Ana khārej tawwa","like your own “ana mechi”"],
+["Ask a friend where he's going.","Where are you going?","وين ماشي؟","وِينْ مَاشِي؟","Win mechi?","to a woman: mechya"],
+["You're going to the café.","I'm going to the café.","ماشي للقهوة","مَاشِي لِلْقَهْوَة","Mechi lel 9ahwa","9ahwa: coffee, and café"],
+["You'll be back soon.","I'll be back soon.","توّة نرجع","تَوَّة نِرْجَعْ","Tawwa nerja3","tawwa before a verb: soon"]],
+"c":[["وين ماشي؟","وِينْ مَاشِي؟","Win mechi?","Where are you going?",3],["وقتاش ترجع؟","وَقْتَاشْ تِرْجَعْ؟","Wa9tech terja3?","When will you be back?",4]]},
+{"t":"At the café","a":"في القهوة","use":3,"l":[
+["Order a coffee, politely.","I'd like a coffee, please.","نحب قهوة، يعيّشك","نْحِبّْ قَهْوَة، يْعَيّْشِكْ","N7eb 9ahwa, y3aychek","y3aychek: please, and thank you"],
+["With a little sugar.","With a little sugar.","بشويّة سكّر","بِشْوَيّةْ سُكَّرْ","Bechwayet sokker","chwaya: a little"],
+["Ask how much it is.","How much is it?","بقدّاش؟","بْقَدَّاشْ؟","B9addech?","good in any shop"],
+["You want to pay for everyone.","Let me pay.","خلّيني نخلّص آنا","خَلِّينِي نْخَلَّصْ آنا","Khallini nkhalles ana","khallini: let me"],
+["The coffee is delicious.","The coffee is delicious.","القهوة بنينة برشا","القَهْوَة بْنِينَة بَرْشَا","El 9ahwa bnina barcha","bnin: delicious"]],
+"c":[["شنوّة تحب تشرب؟","شْنُوَّة تْحِبّْ تُشْرُبْ؟","Chnowa t7eb techrob?","What would you like to drink?",0],["كيفاش القهوة؟","كِيفَاشْ القَهْوَة؟","Kifech el 9ahwa?","How's the coffee?",4]]},
+{"t":"Cooking","a":"في الكوجينة","use":3,"l":[
+["You're hungry.","I'm hungry.","آنا جيعان","آنا جِيعَانْ","Ana ji3an","a woman says ji3ana"],
+["Ask someone what they want to eat.","What do you want to eat?","شنوّة تحب تاكل؟","شْنُوَّة تْحِبّْ تَاكِلْ؟","Chnowa t7eb takel?","t7eb: you want"],
+["You're cooking right now.","I'm cooking.","قاعد نطيّب","قَاعِدْ نْطَيِّبْ","9a3ed ntayyeb","9a3ed: in the middle of"],
+["Invite them to eat with you.","Come eat with us.","إيجا كول معانا","إِيجَا كُولْ مْعَانَا","Ija koul m3ana","ija: come"],
+["You're full. Thank them.","I'm full, thank you.","شبعت، يعيّشك","شْبَعْتْ، يْعَيّْشِكْ","Chba3t, y3aychek","you may need to say it twice"]],
+"c":[["جيعان؟","جِيعَانْ؟","Ji3an?","Hungry?",0],["زيد كول!","زِيدْ كُولْ!","Zid koul!","Eat some more!",4]]},
+{"t":"School","a":"القراية","use":1,"l":[
+["You study medicine.","I study medicine.","نقرا في الطب","نَقْرَا فِي الطِّبّْ","Na9ra fit-teb","na9ra: I study, I read"],
+["You have a lot of work.","I have a lot of work.","عندي برشا خدمة","عَنْدِي بَرْشَا خِدْمَة","3andi barcha khedma","3andi: I have"],
+["You're tired.","I'm tired.","آنا تاعب","آنا تَاعِبْ","Ana te3eb","a woman says ta3ba"],
+["You didn't understand.","I didn't understand.","ما فهمتش","مَا فْهِمْتِشْ","Ma fhemtech","say this to me any time"],
+["Ask them to repeat it slowly.","Say it again, slowly.","عاود بالشوية","عَاوِدْ بِالشّْوَيَّة","3awed bech-chwaya","the most useful line here"]],
+"c":[["شنوّة تقرا؟","شْنُوَّة تَقْرَا؟","Chnowa ta9ra?","What do you study?",0],["فهمت؟","فْهِمْتْ؟","Fhemt?","Did you understand?",3]]},
+{"t":"Making plans","a":"غدوة","use":4,"l":[
+["Ask what they're doing tomorrow.","What are you doing tomorrow?","شنوّة باش تعمل غدوة؟","شْنُوَّة بَاشْ تَعْمِلْ غُدْوَة؟","Chnowa bech ta3mel ghodwa?","bech: going to"],
+["You're going to play football.","I'm going to play football.","باش نلعب الكورة","بَاشْ نِلْعَبْ الكُورَة","Bech nel3eb el koura","koura: football"],
+["Ask if they want to come.","Do you want to come?","تحب تجي؟","تْحِبّْ تْجِي؟","T7eb tji?","short and friendly"],
+["You can't today.","I can't today.","ما نجّمش اليوم","مَا نْجَّمْشْ اليُومْ","Ma nnajjamch lyoum","nnajjem: I can"],
+["See them tomorrow, God willing.","See you tomorrow, inshallah.","نشوفك غدوة، إن شاء الله","نْشُوفِكْ غُدْوَة، إِنْ شَاءَ الله","Nchoufek ghodwa, nchallah","nchouf: I see"]],
+"c":[["شنوّة باش تعمل غدوة؟","شْنُوَّة بَاشْ تَعْمِلْ غُدْوَة؟","Chnowa bech ta3mel ghodwa?","What are you doing tomorrow?",1],["تحب تجي اليوم؟","تْحِبّْ تْجِي اليُومْ؟","T7eb tji lyoum?","Want to come today?",3]]},
+{"t":"Yesterday","a":"البارح","use":0,"l":[
+["Yesterday you went out with friends.","Yesterday I went out with my friends.","البارح خرجت مع صحابي","البَارَحْ خْرَجْتْ مْعَ صْحَابِي","Lbera7 khrajt m3a s7abi","lbera7: yesterday"],
+["You all laughed a lot.","We laughed a lot.","ضحكنا برشا","ضْحَكْنَا بَرْشَا","Dh7akna barcha","-na: we did"],
+["You ate couscous.","I ate couscous.","كليت كسكسي","كْلِيتْ كُسْكْسِي","Klit kosksi","-t: I did"],
+["You forgot.","I forgot.","نسيت","نْسِيتْ","Nsit","happens to all of us"],
+["You still remember.","I still remember.","مازلت نتفكّر","مَازِلْتْ نِتْفَكَّرْ","Mazelt netfakker","mazelt: I still"]],
+"c":[["شنوّة عملت البارح؟","شْنُوَّة عْمَلْتْ البَارَحْ؟","Chnowa 3melt lbera7?","What did you do yesterday?",0],["شنوّة كليت؟","شْنُوَّة كْلِيتْ؟","Chnowa klit?","What did you eat?",2]]},
+{"t":"Growing up there","a":"وقت اللي كنت صغير","use":4,"l":[
+["You lived in Tunisia when you were little.","I lived in Tunisia when I was little.","عشت في تونس وقت اللي كنت صغير","عِشْتْ فِي تُونِسْ وَقْتْ اللِّي كُنْتْ صْغِيرْ","3echt fi Tounes wa9t elli kont sghir","wa9t elli: when"],
+["You speak a little Tunisian.","I speak a little Tunisian.","نحكي تونسي شوية","نَحْكِي تُونْسِي شْوَيَّة","Na7ki tounsi chwaya","na7ki: I speak"],
+["You forgot a lot of words.","I forgot a lot of words.","نسيت برشا كلام","نْسِيتْ بَرْشَا كْلَامْ","Nsit barcha klem","klem: words"],
+["You want to learn it again.","I want to learn it again.","نحب نتعلّم من جديد","نْحِبّْ نِتْعَلَّمْ مِنْ جْدِيدْ","N7eb net3allem men jdid","men jdid: again, afresh"],
+["Ask them to speak Tunisian with you.","Speak Tunisian with me.","احكي معايا بالتونسي","اِحْكِي مْعَايَا بِالتُّونْسِي","A7ki m3aya bet-tounsi","send this one to a friend"]],
+"c":[["تحكي تونسي؟","تَحْكِي تُونْسِي؟","Ta7ki tounsi?","You speak Tunisian?",1],["وين تعلّمت؟","وِينْ تْعَلَّمْتْ؟","Win t3allemt?","Where did you learn?",0]]},
+{"t":"Quick replies","a":"بالحق؟","use":1,"l":[
+["You're surprised. Ask: really?","Really?","بالحق؟","بِالحَقّْ؟","Bel7a9?","ha9: truth"],
+["Okay, good.","Okay, good.","باهي","بَاهِي","Behi","you'll say this all day"],
+["No problem.","No problem.","ما فمّاش مشكلة","مَا فَمَّاشْ مُشْكْلَة","Ma fammech mochkla","famma: there is"],
+["That's enough.","That's enough.","يزّي","يِزِّي","Yezzi","for food, noise or teasing"],
+["Thank someone for their hard work.","God give you health.","يعطيك الصحة","يَعْطِيكْ الصَّحَّة","Ya3tik es-sa77a","for a cook, a driver, a friend"]],
+"c":[["سامحني، نسيت.","سَامَحْنِي، نْسِيتْ.","Same7ni, nsit.","Sorry, I forgot.",2],["نمشيو للقهوة؟","نِمْشِيوْ لِلْقَهْوَة؟","Nemchiw lel 9ahwa?","Shall we go to the café?",1]]}
+]
