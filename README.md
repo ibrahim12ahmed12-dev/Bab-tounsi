@@ -12,7 +12,7 @@ Photographs from Wikimedia Commons, cropped, resized, and animated in the app (a
 - Boutique souk Tunis, by Cimoi, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Stade municipal de Hammam Lif, by JUVENISTA, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-The friends' faces on calls (`people/`) are adapted from the [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), MIT License, Copyright (c) 2020 Microsoft; see `people/LICENSE.txt`. They are not real people. `faces.js` is built from `faces.src.js` with three.js and meshoptimizer (both MIT) using esbuild.
+The people on calls (`face/`) do not exist: their portraits were generated with AI in Canva. `faces.js` moves a portrait to follow the voice, using face points stored in `faces.json` (found once with MediaPipe Face Mesh). It is built from `faces.src.js` with esbuild and uses Delaunator (ISC).
 
 Videos play in YouTube’s own player; podcasts play from their public feeds. Nothing of theirs is stored here.
 
