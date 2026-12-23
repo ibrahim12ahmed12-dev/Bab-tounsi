@@ -6,6 +6,16 @@ const S=()=>window.SpeechSDK,get=k=>{try{return localStorage['bt-'+k]||''}catch{
 const full=()=>!!(get('az')&&get('rg')&&(get('cl')||get('gm'))),ready=p=>full()||!!(get('gm')&&p!=='group'&&get('lv')!=='off'&&!(get('cl')&&get('br')==='claude'));
 const VO={ar:{airy:'ar-TN-ReemNeural',rounded:'ar-TN-HediNeural',glassy:'ar-TN-ReemNeural'},en:{rounded:'en-GB-RyanNeural',airy:'en-GB-SoniaNeural',glassy:'en-GB-LibbyNeural'},fr:{rounded:'fr-FR-HenriNeural',airy:'fr-FR-DeniseNeural',glassy:'fr-FR-BrigitteNeural'}};
 const conf=()=>S().SpeechConfig.fromSubscription(get('az'),get('rg'));
+/* pasting on a phone can bring hidden characters, a label or a whole address along; only the key and the region are kept */
+const tidyKey=t=>String(t||'').normalize('NFKC').replace(/[^\x21-\x7e]/g,''),tidyRegion=t=>{t=String(t||'').normalize('NFKC').toLowerCase();return(t.match(/\/\/([a-z0-9]+)\.(?:api|stt|tts)/)?.[1]||t).replace(/[^a-z0-9]/g,'')};
+/* what exactly is wrong with the Microsoft side: '' when it works */
+const earCheck=async()=>{const k=get('az'),g=get('rg'),n=k.length;if(!k)return'none';
+ const hit=async r=>{for(let i=0;;i++){const c=new AbortController(),z=setTimeout(()=>c.abort(),8000);try{return(await fetch(`https://${r}.api.cognitive.microsoft.com/sts/v1.0/issueToken`,{method:'POST',signal:c.signal,headers:{'Ocp-Apim-Subscription-Key':k}})).status}catch{if(i)return 0}finally{clearTimeout(z)}}};
+ if(/^AIza|^AQ\./.test(k))return'That looks like your Gemini key. The Azure one goes here.';
+ let a=g?await hit(g):0;if(a!==200&&g!=='germanywestcentral'&&await hit('germanywestcentral')===200){put('rg','germanywestcentral');a=200}
+ if(a===200)return'';if(a===401||a===403)return n!==84&&n!==32?`The key here is ${n} characters, but it should be 84, so part of it is missing or extra. Clear the box and paste it again.`:'Microsoft says this isn’t the right key for that region. Clear both boxes and enter them again.';
+ if(a===429)return'The key is right, but the free limit is used up for now.';
+ return navigator.onLine===false?'You’re offline.':`Couldn’t reach Microsoft from this device. The region should be germanywestcentral${g&&g!=='germanywestcentral'?', and yours says '+g:''}. If it is, turn off any VPN or content blocker, or try another network.`};
 const x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* one audio element, unlocked by the first touch, so a phone lets it speak later on its own */
 const au=new Audio();let stopNow=null,gen=0;
@@ -67,5 +77,5 @@ const db={doc:()=>({async get(){const t=get('mem');return{exists:!!t,data:()=>JS
 let tq=null,tqAt=0;const tapraUp=()=>{if(!get('tp'))return Promise.resolve(false);if(!tq||Date.now()-tqAt>6e5){tqAt=Date.now();tq=Promise.race([tapra('آه','airy',1,'').then(()=>{tapOff=0;return true},()=>false),new Promise(r=>setTimeout(()=>r(false),6000))])}return tq};
 const tapraSay=async(t,v)=>{try{return await tapra(t,v,1,'')}catch(e){BT.down=e.why;tq=Promise.resolve(false);tqAt=Date.now();throw e}};
 if(get('tp'))setTimeout(tapraUp,800);
-window.BT={brainReady:()=>!!(get('gm')||get('cl')),tapraUp,tapraSay,brain:()=>get('cl')&&(get('br')!=='gemini'||!get('gm'))?'claude':'gemini',ready,get,put,make,sample,VO};window.SpeechRecognition=Ear;window.claude={use:async n=>({tts,sample,db})[n]||null};
+window.BT={tidyKey,tidyRegion,earCheck,brainReady:()=>!!(get('gm')||get('cl')),tapraUp,tapraSay,brain:()=>get('cl')&&(get('br')!=='gemini'||!get('gm'))?'claude':'gemini',ready,get,put,make,sample,VO};window.SpeechRecognition=Ear;window.claude={use:async n=>({tts,sample,db})[n]||null};
 }
