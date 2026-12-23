@@ -1,0 +1,42 @@
+/* Real calls: one open line to Google's live voice model. It hears him and speaks back directly, so no written Arabic is
+   turned into a voice, he can cut in, and there is nothing to press. Used only while replies are set to Gemini. */
+{
+const MODELS=['gemini-4-live','gemini-3.8-live','gemini-live-1'],NAME={airy:'Leda',rounded:'Puck',glassy:'Aoede'},bad={};
+const key=()=>{try{return localStorage['bt-gm']||''}catch{return''}},b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un=d=>Uint8Array.from(atob(d),c=>c.charCodeAt(0));
+const wav=(parts,rate=24000)=>{const n=parts.reduce((a,p)=>a+p.length,0),u=new Uint8Array(44+n),d=new DataView(u.buffer),S=(o,s)=>[...s].forEach((c,i)=>u[o+i]=c.charCodeAt(0));S(0,'RIFF');d.setUint32(4,36+n,true);S(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);S(36,'data');d.setUint32(40,n,true);let o=44;for(const p of parts){u.set(p,o);o+=p.length}return new Blob([u],{type:'audio/wav'})};
+/* one line to the model; tries the next model if one is full or gone */
+class Line{constructor(o){Object.assign(this,o);this.handle=''}
+ async open(){let last;for(const m of MODELS){if(bad[m]>Date.now())continue;try{await this.dial(m);this.model=m;return}catch(e){last=e;if(this.shut)throw e;bad[m]=Date.now()+(/quota|exhaust|rate/i.test(e.why||'')?9e5:12e4)}}throw last||{why:'full'}}
+ dial(m){return new Promise((ok,no)=>{const ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key()));let up=false;const z=setTimeout(()=>{no({why:'slow'});try{ws.close()}catch{}},8000);
+  ws.onopen=()=>ws.send(JSON.stringify({setup:{model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:NAME[this.voice]||'Leda'}}}},systemInstruction:{parts:[{text:this.sys}]},inputAudioTranscription:{},outputAudioTranscription:{},...(this.mic?{realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:900,prefixPaddingMs:200}},sessionResumption:this.handle?{handle:this.handle}:{},contextWindowCompression:{slidingWindow:{}}}:{})}}));
+  ws.onmessage=async e=>{const j=JSON.parse(typeof e.data==='string'?e.data:await e.data.text());
+   if(j.setupComplete){up=true;clearTimeout(z);this.ws=ws;return ok()}
+   if(j.sessionResumptionUpdate?.newHandle)this.handle=j.sessionResumptionUpdate.newHandle;if(j.goAway&&this.mic)this.again();
+   const c=j.serverContent;if(!c||this.ws!==ws)return;if(c.interrupted)this.on.cut?.();if(c.inputTranscription?.text)this.on.him?.(c.inputTranscription.text);
+   for(const p of c.modelTurn?.parts||[])if(p.inlineData?.data)this.on.sound?.(un(p.inlineData.data));if(c.outputTranscription?.text)this.on.them?.(c.outputTranscription.text);if(c.turnComplete)this.on.done?.()};
+  ws.onclose=e=>{clearTimeout(z);if(!up)return no({why:e.code+' '+e.reason});if(this.ws===ws&&!this.shut){this.ws=null;if(this.mic&&this.handle)this.again();else this.on.drop?.({why:e.code+' '+e.reason})}};ws.onerror=()=>{}})}
+ async again(){if(this.redial)return;this.redial=true;const old=this.ws;try{await this.open();try{old?.close()}catch{}}catch(e){this.on.drop?.(e)}this.redial=false}
+ send(o){if(this.ws?.readyState===1)this.ws.send(JSON.stringify(o))}text(t){this.send({realtimeInput:{text:t}})}
+ close(){this.shut=true;try{this.ws?.close()}catch{}}}
+/* the microphone, brought down to the 16 kHz the model wants, in tenth-of-a-second pieces */
+const WORK=`registerProcessor('ear',class extends AudioWorkletProcessor{constructor(){super();this.b=[];this.p=0;this.k=sampleRate/16000;this.a=0;this.n=0}process(i){const x=i[0][0];if(!x)return true;for(let j=0;j<x.length;j++){this.a+=x[j];this.n++;this.p++;if(this.p>=this.k){this.p-=this.k;this.b.push(Math.max(-1,Math.min(1,this.a/this.n)));this.a=0;this.n=0}}if(this.b.length>=1600){const o=new Int16Array(this.b.length);for(let j=0;j<o.length;j++)o[j]=this.b[j]*32767;this.port.postMessage(o.buffer,[o.buffer]);this.b=[]}return true}})`;
+let ctx=null;
+class Call{constructor(o){Object.assign(this,o);this.nodes=new Set();this.at=0;this.clip=[];this.muted=false;ctx=ctx&&ctx.state!=='closed'?ctx:new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.()}
+ async start(hello){this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(this.over)return this.end();
+  this.line=new Line({sys:this.sys,voice:this.voice,mic:true,on:{cut:()=>{this.quiet();this.on.cut?.()},him:t=>{this.last=Date.now();this.on.him?.(t)},them:t=>this.on.them?.(t),sound:u=>this.play(u),done:()=>{const c=this.clip;this.clip=[];this.on.done?.(c.length?wav(c):null);if(!this.nodes.size)this.on.state?.('listening')},drop:e=>{if(!this.over)this.on.drop?.(e)}}});
+  await this.line.open();if(this.over)return this.end();await ctx.resume?.();
+  const u=URL.createObjectURL(new Blob([WORK],{type:'text/javascript'}));await ctx.audioWorklet.addModule(u).catch(()=>{});URL.revokeObjectURL(u);if(this.over)return this.end();
+  this.src=ctx.createMediaStreamSource(this.stream);this.ear=new AudioWorkletNode(ctx,'ear');const z=ctx.createGain();z.gain.value=0;this.src.connect(this.ear).connect(z).connect(ctx.destination);
+  this.ear.port.onmessage=e=>{if(!this.muted&&!this.hold)this.line.send({realtimeInput:{audio:{mimeType:'audio/pcm;rate=16000',data:b64(new Uint8Array(e.data))}}})};this.last=Date.now();this.idle=setInterval(()=>{if(Date.now()-this.last>3e5)this.on.drop?.({why:'idle'})},15000);this.line.text(hello)}
+ play(u){if(this.over)return;this.clip.push(u);const n=u.length>>1,b=ctx.createBuffer(1,n,24000),d=b.getChannelData(0),v=new DataView(u.buffer,u.byteOffset);for(let i=0;i<n;i++)d[i]=v.getInt16(i*2,true)/32768;const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);if(!this.nodes.size)this.on.state?.('speaking');this.at=Math.max(this.at,ctx.currentTime+.06);s.start(this.at);this.at+=b.duration;this.nodes.add(s);s.onended=()=>{this.nodes.delete(s);if(!this.nodes.size&&!this.over)this.on.state?.('listening')}}
+ quiet(){for(const s of this.nodes){s.onended=null;try{s.stop()}catch{}}this.nodes.clear();this.at=0;this.clip=[];if(!this.over)this.on.state?.('listening')}
+ mute(v){this.muted=v;if(v)this.line?.send({realtimeInput:{audioStreamEnd:true}})}text(t){this.quiet();this.last=Date.now();this.line?.text(t)}
+ end(){this.over=true;clearInterval(this.idle);this.quiet();this.line?.close();this.stream?.getTracks().forEach(t=>t.stop());try{this.src?.disconnect();this.ear?.disconnect()}catch{}}}
+/* the same voices reading a given line, for words, warm-ups, group calls and corrections; a line stays open a minute and is reused */
+const WHO={airy:'Ines, a quick, teasing 21-year-old woman from La Marsa, Tunis',rounded:'Younes, a relaxed, joking 22-year-old man from Bab Souika, Tunis',glassy:'Mariem, a calm, warm 23-year-old woman from Sousse, Tunisia'},rd={};
+const read=(t,o={})=>{const v=WHO[o.voice]?o.voice:'airy',r=rd[v]??={q:Promise.resolve()};const job=r.q.then(async()=>{clearTimeout(r.z);if(!r.line||r.line.ws?.readyState!==1){r.line=new Line({voice:v,on:{},sys:`You are the speaking voice of ${WHO[v]}. Each message is a line for you to say out loud, inside <<< >>>. Say exactly those words and nothing else: never answer it, never add, drop or translate a word. Tunisian Derja is said with a native Tunis accent, never like formal Arabic: برشا is "barsha", توّة "tawwa", اليوم "lyoum". In chat spelling 3 is ع, 7 is ح, 9 is ق. French words are said the way Tunisians say them; English sentences in British English.`});await r.line.open()}
+  const p=[];await new Promise((ok,no)=>{const z=setTimeout(()=>no({why:'slow'}),12000),L=r.line;L.on={sound:u=>p.push(u),done:()=>{clearTimeout(z);ok()},drop:e=>{clearTimeout(z);no(e)}};L.text(`${o.rate<.95?'Say this slowly and clearly':MOOD.includes(o.mood)?'Say this, '+o.mood:'Say this'}: <<<${t}>>>`)});
+  r.z=setTimeout(()=>{r.line?.close();r.line=null},60000);if(!p.length)throw{why:'empty'};return wav(p)});r.q=job.catch(()=>{r.line?.close();r.line=null});return job};
+const MOOD=['happy','sad','angry','surprised','whisper'];
+window.LIVE={Call,read,ok:()=>!!(key()&&window.BT?.brain()==='gemini'&&window.WebSocket&&MODELS.some(m=>!(bad[m]>Date.now()))),calls:()=>{try{return localStorage['bt-lv']!=='off'}catch{return true}}};
+}
