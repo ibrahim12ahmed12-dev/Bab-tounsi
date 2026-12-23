@@ -1,0 +1,7 @@
+/* Things to watch and hear, all played inside the app: YouTube's own player, and podcasts from their public feeds. */
+window.WATCH={rows:[
+['Start here',[['37H-82LrXmk','100 everyday words','Easy Arabic, slow, with subtitles','10 min'],['Ej_3v0vtmIE','Simple questions','Easy Arabic, very easy','Subtitles'],['eehlNgMY9G0','Phrases people always say','Easy Arabic, on the street','Subtitles'],['R_JX84UoDg8','What a visitor needs','Easy Arabic, on the street','Subtitles'],['jSkPZZIDw1E','First 33 phrases','Say them along','Lesson']]],
+['On the street',[['IKx701snUbM','Home cooking or street food?','Easy Arabic asks people','Subtitles'],['GzQ7bmyRsDQ','What do you do for fun?','Easy Arabic asks people','Subtitles'],['7qX9g1n7K3w','Are you ever on time?','Easy Arabic asks people','Subtitles'],['bkiUN2wntlw','How do you start your day?','Easy Arabic asks people','Subtitles']]],
+['Series',[['AWQHgAVkID4','Choufli Hal, the first episode','The family sitcom everyone grew up on','Fast'],['PLPx6HWQk-A0h5Og71MXJnosuUkE_oPoJB','More Choufli Hal','A playlist, one episode after another','Fast','AWQHgAVkID4']]],
+['Short lessons',[['Ye4cerPdPuY','Greetings','Lesson 1','Lesson'],['S4PECWfzcMc','Saying hello','With Sara','Lesson'],['Zccm6dbKceE','Asking the way','Lesson 5','Lesson'],['BHyXNhZG7V4','Days and time','Lesson 6','Lesson'],['JlAZY5U4sMk','On the phone','Lesson 7','Lesson']]]],
+pods:[[6806558997,'Speak Tunisian Arabic, with Mongia','A teacher from Tunisia. Short and clear.'],[1766064750,'Bodcast Be Derja','Long, natural conversations. Harder.']]};

@@ -2,5 +2,16 @@
 
 A personal web app for practising spoken Tunisian Arabic. No keys or personal data are stored in this repository; keys are typed on the device and stay in its browser.
 
-Photographs of Sidi Bou Said by Mstyslav Chernov, CC BY-SA 3.0, cropped: https://commons.wikimedia.org/wiki/Category:Photographs_by_Mstyslav_Chernov
+Photographs from Wikimedia Commons, cropped, resized, and animated in the app (adaptations under the same licences):
+
+- Doors of Sidi Bou Said, and the courtyard, by Mstyslav Chernov, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Montée vers le bleu, by Ammelluna, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tunezja, Sidi Bou Said, CAFE des Delices, by Mietek Ł, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Cafe des delices in Sidi Bou Said, by Helder da Rocha, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- Tunis (22042821080), by Jorge Franganillo, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Boutique souk Tunis, by Cimoi, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Stade municipal de Hammam Lif, by JUVENISTA, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Videos play in YouTube’s own player; podcasts play from their public feeds. Nothing of theirs is stored here.
+
 `speech.js` is Microsoft's Speech SDK; its licence is in `speech-LICENSE.txt`.
