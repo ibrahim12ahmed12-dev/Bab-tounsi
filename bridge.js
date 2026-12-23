@@ -36,10 +36,13 @@ class Ear{start(){const c=conf();c.setProperty(S().PropertyId.SpeechServiceConne
 const claude=async(m,o)=>{let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-api-key':get('cl'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:1500,messages:m})})}catch(e){if(e.name==='AbortError')throw e;throw{code:'network'}}
  if(!r.ok){const t=await r.text();throw{code:r.status===401||r.status===403?'key':/credit/i.test(t)?'credit':r.status===429||r.status===529?'rate_limited':'network'}}
  const j=await r.json(),t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');if(!t)throw{code:'shape'};return{text:t}};
-const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash','gemini-3.5-flash-lite'];
+const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
+/* a busy model is skipped for ten minutes, so only one reply is ever slow */
+const rest={};
 const sample=async(input,o={})=>{const m=typeof input==='string'?[{role:'user',content:input}]:input;let last={code:'network'};
  if(BT.brain()==='claude')return claude(m,o);
- for(const id of MODELS){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${id}:generateContent`,{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-goog-api-key':get('gm')},body:JSON.stringify({contents:m.map(q=>({role:q.role==='assistant'?'model':'user',parts:[{text:q.content}]})),generationConfig:{responseMimeType:'application/json',temperature:.9}})})}catch(e){if(e.name==='AbortError')throw e;throw{code:'network'}}
+ for(const id of MODELS){const lite=/lite/.test(id);if(!lite&&rest[id]>Date.now())continue;let r;const c=new AbortController(),z=setTimeout(()=>c.abort(),lite?20000:6000),x=()=>c.abort();o.signal?.addEventListener('abort',x);try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${id}:generateContent`,{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-goog-api-key':get('gm')},body:JSON.stringify({contents:m.map(q=>({role:q.role==='assistant'?'model':'user',parts:[{text:q.content}]})),generationConfig:{responseMimeType:'application/json',temperature:.9}})})}catch(e){if(o.signal?.aborted)throw e;rest[id]=Date.now()+6e5;last={code:'network'};continue}finally{clearTimeout(z);o.signal?.removeEventListener('abort',x)}
+  if(r.status>=500||r.status===429)rest[id]=Date.now()+6e5;
   if(r.ok){const j=await r.json(),t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(!t)throw{code:'shape'};return{text:t}}
   if(r.status===400||r.status===401||r.status===403){const t=await r.text();if(/api key|permission/i.test(t))throw{code:'key'};last={code:'network'};continue}last={code:r.status===429?'rate_limited':'network'}}throw last};
 const db={doc:()=>({async get(){const t=get('mem');return{exists:!!t,data:()=>JSON.parse(t)}},async set(d){put('mem',JSON.stringify(d))}})};
