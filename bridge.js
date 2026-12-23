@@ -9,28 +9,21 @@ const x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* one audio element, unlocked by the first touch, so a phone lets it speak later on its own */
 const au=new Audio();let stopNow=null,gen=0;
 addEventListener('pointerdown',()=>{if(!au.src){au.src='en/hush.mp3';au.play().catch(()=>{})}},{once:true,capture:true});
-const make=(text,voice,rate)=>new Promise((ok,no)=>{const c=conf();c.speechSynthesisOutputFormat=S().SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;const s=new(S().SpeechSynthesizer)(c,null);
- const l=voice.slice(0,5);s.speakSsmlAsync(`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${l}"><voice name="${voice}"><prosody rate="${Math.round((rate-1)*100)}%">${x(text)}</prosody></voice></speak>`,r=>{s.close();r.reason===S().ResultReason.SynthesizingAudioCompleted?ok(new Blob([r.audioData],{type:'audio/mpeg'})):no({code:'voice',detail:r.errorDetails})},e=>{s.close();no({code:'voice',detail:String(e)})})});
+/* two Tunisian voices for three friends, so each gets a pitch and pace of their own, moved a little by the mood */
+const tone=o=>{const[p,s]=({airy:[5,6],rounded:[0,5],glassy:[-6,-3]})[o.voice]||[0,0],m=({happy:[4,4],surprised:[8,5],sad:[-5,-9],angry:[2,7],whisper:[-3,-8]})[o.mood]||[0,0];return{p:p+m[0],s:s+m[1]}};
+const make=(text,voice,rate,tn={p:0,s:0})=>new Promise((ok,no)=>{const c=conf();c.speechSynthesisOutputFormat=S().SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;const s=new(S().SpeechSynthesizer)(c,null);
+ const l=voice.slice(0,5);s.speakSsmlAsync(`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${l}"><voice name="${voice}"><prosody pitch="${tn.p>=0?'+':''}${tn.p}%" rate="${Math.round((rate-1)*100)+tn.s}%">${x(text)}</prosody></voice></speak>`,r=>{s.close();r.reason===S().ResultReason.SynthesizingAudioCompleted?ok(new Blob([r.audioData],{type:'audio/mpeg'})):no({code:'voice',detail:r.errorDetails})},e=>{s.close();no({code:'voice',detail:String(e)})})});
 /* Tapra: voices made in Tunisia for Derja mixed with French, with a mood for each line */
 const MOOD=['happy','sad','angry','surprised','whisper'];
 const tapra=async(t,who,rate,mood)=>{const f=new FormData(),o={input:t,model:'tapra-speak-flash-v1',language:'aeb',voice:who==='glassy'?get('vm')||'mariem':who==='rounded'?get('vy')||'anis':get('vi')||'ines',style:'conversation',response_format:'mp3',speed:String(rate)};if(MOOD.includes(mood))o.emotion=mood;for(const k in o)f.append(k,o[k]);
  let r;try{r=await fetch(get('rl')||'https://bab-tounsi-voice.ibrahim12ahmed12.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+get('tp')},body:f})}catch(e){throw{code:'tapra',why:'network'}}
  if(!r.ok)throw{code:'tapra',why:r.status===402?'empty':r.status===401||r.status===403?'key':'busy'};const b=r.headers.get('x-tapra-balance-tnd');if(b)put('bal',b);return new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})};
-/* Google's directed voices: the stand-in while Tapra is down. Never used once he has chosen Claude, because then nothing goes to Google. */
-const GV={airy:['Leda','A 21-year-old woman from La Marsa, Tunis: quick, curious, teasing.'],rounded:['Puck','A 22-year-old man from Bab Souika, Tunis: relaxed, joking, exaggerating.'],glassy:['Aoede','A 23-year-old woman from Sousse, Tunisia: calm, warm, dry humour.']};
-const GL={ar:'On the phone with a close friend, speaking everyday Tunisian Derja with a native Tunisian accent, never formal Arabic; French words said the way Tunisians say them.',en:'On the phone with a close friend, speaking natural British English.',fr:'On the phone with a close friend, speaking natural French with a native French accent.'};
-const off={};const google=async(t,who,rate,mood,L)=>{const[n,p]=GV[who]||GV.airy,style=p+' '+GL[L]+(MOOD.includes(mood)?' Mood: '+mood+'.':'')+(rate<.95?' A little slower and clearer than usual.':'');let last;
- for(const m of['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts']){if(off[m]>Date.now())continue;const c=new AbortController(),z=setTimeout(()=>c.abort(),9000);
-  try{const q=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-goog-api-key':get('gm')},body:JSON.stringify({contents:[{role:'user',parts:[{text:t,speech_metadata:{style}}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:n}}}}})});
-   if(!q.ok)throw q.status;const d=(await q.json()).candidates?.[0]?.content?.parts?.find(p=>p.inlineData)?.inlineData;if(!/wav/.test(d?.mimeType||''))throw 0;
-   return new Blob([Uint8Array.from(atob(d.data),x=>x.charCodeAt(0))],{type:'audio/wav'})}catch(e){last=e;off[m]=Date.now()+(e===429?120000:30000)}finally{clearTimeout(z)}}throw last};
 let tapOff=0;const kept=new Map();
-const plan=(t,o)=>{const L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=VO[L][o.voice]||VO[L].airy,r=o.rate||1,T=(L==='ar'||o.voice)&&get('tp');return{L,v,r,T,k:(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+r+t}};
+const plan=(t,o)=>{const L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=VO[L][o.voice]||VO[L].airy,r=o.rate||1,T=(L==='ar'||o.voice)&&get('tp');return{L,v,r,T,k:(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+(o.voice||'')+(o.say||'')+r+t}};
 /* each line is made once; the next speaker's line is made while the first is still talking */
 const line=(t,o)=>{const{L,v,r,T,k}=plan(t,o);if(kept.has(k))return kept.get(k);
  const p=(async()=>{if(T&&(o.strict||tapOff<Date.now()))try{const b=await tapra(t,o.voice,r,o.mood);BT.down='';return b}catch(e){BT.down=e.why;if(o.strict||e.why==='empty'||e.why==='key')throw{code:'tapra',why:e.why};tapOff=Date.now()+120000}
-  if(T)kept.delete(k);if(o.voice&&get('gm')&&BT.brain()!=='claude')try{const b=await google(t,o.voice,r,o.mood,L);BT.sub='Google';return b}catch{}
-  BT.sub='Microsoft';return make(t,v,r)})();kept.set(k,p);p.catch(()=>kept.delete(k));if(kept.size>120)kept.delete(kept.keys().next().value);return p};
+  if(T)kept.delete(k);return make(L==='ar'?say4(o.say||t):t,v,r,tone(o))})();kept.set(k,p);p.catch(()=>kept.delete(k));if(kept.size>120)kept.delete(kept.keys().next().value);return p};
 const tts={ready:(t,o={})=>{if(t.trim())line(t,o).catch(()=>{})},async speak(t,o={}){tts.stop();if(!t.trim())return;const id=gen,b=await line(t,o);if(id!==gen)throw{code:'stopped'};
   const u=URL.createObjectURL(b);await new Promise((ok,no)=>{const end=f=>{stopNow=null;au.onended=au.onerror=null;URL.revokeObjectURL(u);f()};stopNow=()=>end(()=>no({code:'stopped'}));au.onended=()=>end(ok);au.onerror=()=>end(()=>no({code:'voice'}));au.src=u;au.play().catch(()=>end(()=>no({code:'voice'})))})},
  stop(){gen++;if(stopNow){au.pause();stopNow()}}};
