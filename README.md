@@ -19,3 +19,5 @@ The three friends are filmed: `face/v/` holds AI-generated footage of invented p
 Videos play in YouTube’s own player; podcasts play from their public feeds. Nothing of theirs is stored here.
 
 `speech.js` is Microsoft's Speech SDK; its licence is in `speech-LICENSE.txt`.
+
+`real.html` is a trial of live faces from Simli. `simli.js` is its browser kit, simli-client (MIT), bundled with livekit-client (Apache 2.0).
