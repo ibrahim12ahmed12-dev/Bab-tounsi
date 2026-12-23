@@ -42,7 +42,7 @@ const line=(t,o)=>{const{L,v,r,T,k}=plan(t,o);if(kept.has(k))return kept.get(k);
 const tts={ready:(t,o={})=>{if(t.trim())line(t,o).catch(()=>{})},async speak(t,o={}){tts.stop();if(!t.trim())return;const id=gen,pl=plan(t,o);
   if(!o.strict&&!kept.has(pl.k)&&window.LIVE?.ok()&&(pl.L==='ar'||o.voice)&&!(pl.T&&await tapraUp())){if(id!==gen)throw{code:'stopped'};if(pl.T)BT.down='busy';BT.sub='Google';try{const w=await LIVE.aloud(t,{...o,rate:pl.r});kept.set(pl.k,Promise.resolve(w));return}catch(e){if(id!==gen||e?.why==='stopped')throw{code:'stopped'}}}
   const b=await line(t,o);if(id!==gen)throw{code:'stopped'};
-  const u=URL.createObjectURL(b);await new Promise((ok,no)=>{const end=f=>{stopNow=null;au.onended=au.onerror=null;URL.revokeObjectURL(u);f()};stopNow=()=>end(()=>no({code:'stopped'}));au.onended=()=>end(ok);au.onerror=()=>end(()=>no({code:'voice'}));au.src=u;au.play().catch(()=>end(()=>no({code:'voice'})))})},
+  const u=URL.createObjectURL(b);await new Promise((ok,no)=>{const end=f=>{stopNow=null;au.onended=au.onerror=null;URL.revokeObjectURL(u);f()};stopNow=()=>end(()=>no({code:'stopped'}));au.onended=()=>end(ok);au.onerror=()=>end(()=>no({code:'voice'}));au.src=u;window.LIVE?.hear?.(b,au,u);au.play().catch(()=>end(()=>no({code:'voice'})))})},
  stop(){gen++;window.LIVE?.hush();if(stopNow){au.pause();stopNow()}}};
 /* the same shape as the browser's own listener, but it understands Tunisian, and notices when he switches to French or English */
 /* Two listeners on one microphone: one only knows Tunisian, the other French and English. Whoever answers gets both
