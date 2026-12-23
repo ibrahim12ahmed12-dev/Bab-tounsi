@@ -1,7 +1,7 @@
 /* Real calls: one open line to Google's live voice model. It hears him and speaks back directly, so no written Arabic is
    turned into a voice, he can cut in, and there is nothing to press. Used only while replies are set to Gemini. */
 {
-const MODELS=['gemini-4-live','gemini-3.8-live','gemini-live-1'],NAME={airy:'Leda',rounded:'Puck',glassy:'Aoede'},bad={};
+const MODELS=['gemini-4-live','gemini-3.8-live','gemini-live-1'],NAME={airy:'Leda',rounded:'Puck',glassy:'Aoede',waiter:'Zubenelgenubi',driver:'Charon',seller:'Algenib',aunt:'Sulafat',organiser:'Fenrir',passer:'Kore'},bad={};
 const key=()=>{try{return localStorage['bt-gm']||''}catch{return''}},b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un=d=>Uint8Array.from(atob(d),c=>c.charCodeAt(0));
 const wav=(parts,rate=24000)=>{const n=parts.reduce((a,p)=>a+p.length,0),u=new Uint8Array(44+n),d=new DataView(u.buffer),S=(o,s)=>[...s].forEach((c,i)=>u[o+i]=c.charCodeAt(0));S(0,'RIFF');d.setUint32(4,36+n,true);S(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);S(36,'data');d.setUint32(40,n,true);let o=44;for(const p of parts){u.set(p,o);o+=p.length}return new Blob([u],{type:'audio/wav'})};
 /* one line to the model; tries the next model if one is full or gone */
