@@ -26,9 +26,11 @@ const make=(text,voice,rate,tn={p:0,s:0})=>new Promise((ok,no)=>{const c=conf();
  const l=voice.slice(0,5);s.speakSsmlAsync(`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${l}"><voice name="${voice}"><prosody pitch="${tn.p>=0?'+':''}${tn.p}%" rate="${Math.round((rate-1)*100)+tn.s}%">${x(text)}</prosody></voice></speak>`,r=>{s.close();r.reason===S().ResultReason.SynthesizingAudioCompleted?ok(new Blob([r.audioData],{type:'audio/mpeg'})):no({code:'voice',detail:r.errorDetails})},e=>{s.close();no({code:'voice',detail:String(e)})})});
 /* Tapra: voices made in Tunisia for Derja mixed with French, with a mood for each line */
 const MOOD=['happy','sad','angry','surprised','whisper'];
-const tapra=async(t,who,rate,mood)=>{const f=new FormData(),o={input:t,model:'tapra-speak-flash-v1',language:'aeb',voice:({waiter:'hamza',driver:'karim',seller:'walid',aunt:'zeineb',organiser:'mehdi',passer:'sarra'})[who]||(who==='glassy'?get('vm')||'mariem':who==='rounded'?get('vy')||'anis':get('vi')||'ines'),style:'conversation',response_format:'mp3',speed:String(rate)};if(MOOD.includes(mood))o.emotion=mood;for(const k in o)f.append(k,o[k]);
+/* Tapra takes one request at a time, so they wait their turn; one that is no longer needed is dropped before it costs anything */
+let lane=Promise.resolve();const tapra=(t,who,rate,mood,skip)=>{const p=lane.then(async()=>{for(let i=0;;i++){if(skip?.())throw{code:'stopped',why:'stopped'};try{return await tapra1(t,who,rate,mood)}catch(e){if(e.why!=='busy'||e.status===503||i>2)throw e;await new Promise(r=>setTimeout(r,350*(i+1)))}}});lane=p.catch(()=>{});return p};
+const tapra1=async(t,who,rate,mood)=>{const f=new FormData(),o={input:t,model:'tapra-speak-flash-v1',language:'aeb',voice:({waiter:'hamza',driver:'karim',seller:'walid',aunt:'zeineb',organiser:'mehdi',passer:'sarra'})[who]||(who==='glassy'?get('vm')||'mariem':who==='rounded'?get('vy')||'anis':get('vi')||'ines'),style:'conversation',response_format:'mp3',speed:String(rate)};if(MOOD.includes(mood))o.emotion=mood;for(const k in o)f.append(k,o[k]);
  let r;try{r=await fetch(get('rl')||'https://bab-tounsi-voice.ibrahim12ahmed12.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+get('tp')},body:f})}catch(e){throw{code:'tapra',why:'network'}}
- if(!r.ok)throw{code:'tapra',why:r.status===402?'empty':r.status===401||r.status===403?'key':'busy'};const b=r.headers.get('x-tapra-balance-tnd');if(b)put('bal',b);return new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})};
+ if(!r.ok)throw{code:'tapra',why:r.status===402?'empty':r.status===401||r.status===403?'key':'busy',status:r.status};const b=r.headers.get('x-tapra-balance-tnd');if(b)put('bal',b);return new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})};
 let tapOff=0;const kept=new Map();
 const plan=(t,o)=>{const L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=VO[L][o.voice]||VO[L][/waiter|driver|seller|organiser/.test(o.voice)?'rounded':'airy'],r=o.rate||1,T=(L==='ar'||o.voice)&&get('tp');return{L,v,r,T,k:(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+(o.voice||'')+(o.say||'')+r+t}};
 /* each line is made once; the next speaker's line is made while the first is still talking */
@@ -78,7 +80,7 @@ const flow=async(text,part)=>{if(BT.brain()==='claude')return(await sample(text,
 const db={doc:()=>({async get(){const t=get('mem');return{exists:!!t,data:()=>JSON.parse(t)}},async set(d){put('mem',JSON.stringify(d))}})};
 /* is Tapra back? One tiny word, asked at most every ten minutes, and right when the app opens so a call never waits for it */
 let tq=null,tqAt=0;const tapraUp=()=>{if(!get('tp'))return Promise.resolve(false);if(!tq||Date.now()-tqAt>6e5){tqAt=Date.now();tq=Promise.race([tapra('آه','airy',1,'').then(()=>{tapOff=0;return true},()=>false),new Promise(r=>setTimeout(()=>r(false),6000))])}return tq};
-const tapraSay=async(t,v)=>{try{return await tapra(t,v,1,'')}catch(e){BT.down=e.why;tq=Promise.resolve(false);tqAt=Date.now();throw e}};
+const tapraSay=async(t,v,skip)=>{try{return await tapra(t,v,1,'',skip)}catch(e){if(e.why==='stopped')throw e;BT.down=e.why;tq=Promise.resolve(false);tqAt=Date.now();throw e}};
 if(get('tp'))setTimeout(tapraUp,800);
 window.BT={clip:line,flow,tidyKey,tidyRegion,earCheck,brainReady:()=>!!(get('gm')||get('cl')),tapraUp,tapraSay,brain:()=>get('cl')&&(get('br')!=='gemini'||!get('gm'))?'claude':'gemini',ready,get,put,make,sample,VO};window.SpeechRecognition=Ear;window.claude={use:async n=>({tts,sample,db})[n]||null};
 }
