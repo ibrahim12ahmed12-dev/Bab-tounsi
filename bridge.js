@@ -3,7 +3,7 @@
 {
 const S=()=>window.SpeechSDK,get=k=>{try{return localStorage['bt-'+k]||''}catch{return''}},put=(k,v)=>{try{localStorage['bt-'+k]=v}catch{}};
 const ready=()=>!!(get('az')&&get('rg')&&(get('cl')||get('gm')));
-const VO={ar:{airy:'ar-TN-ReemNeural',rounded:'ar-TN-HediNeural',glassy:'ar-TN-ReemNeural'},en:'en-GB-RyanNeural',fr:'fr-FR-HenriNeural'};
+const VO={ar:{airy:'ar-TN-ReemNeural',rounded:'ar-TN-HediNeural',glassy:'ar-TN-ReemNeural'},en:{rounded:'en-GB-RyanNeural',airy:'en-GB-SoniaNeural',glassy:'en-GB-LibbyNeural'},fr:{rounded:'fr-FR-HenriNeural',airy:'fr-FR-DeniseNeural',glassy:'fr-FR-BrigitteNeural'}};
 const conf=()=>S().SpeechConfig.fromSubscription(get('az'),get('rg'));
 const x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* one audio element, unlocked by the first touch, so a phone lets it speak later on its own */
@@ -17,7 +17,7 @@ const tapra=async(t,who,rate,mood)=>{const f=new FormData(),o={input:t,model:'ta
  let r;try{r=await fetch(get('rl')||'https://bab-tounsi-voice.ibrahim12ahmed12.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+get('tp')},body:f})}catch(e){throw{code:'tapra',why:'network'}}
  if(!r.ok)throw{code:'tapra',why:r.status===402?'empty':r.status===401||r.status===403?'key':'busy'};const b=r.headers.get('x-tapra-balance-tnd');if(b)put('bal',b);return new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})};
 const kept=new Map();
-const plan=(t,o)=>{const L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=L==='ar'?VO.ar[o.voice]||VO.ar.airy:VO[L],r=o.rate||1,T=L==='ar'&&get('tp');return{v,r,T,k:(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+r+t}};
+const plan=(t,o)=>{const L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=VO[L][o.voice]||VO[L].airy,r=o.rate||1,T=(L==='ar'||o.voice)&&get('tp');return{v,r,T,k:(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+r+t}};
 /* each line is made once; the next speaker's line is made while the first is still talking */
 const line=(t,o)=>{const{v,r,T,k}=plan(t,o);if(kept.has(k))return kept.get(k);
  const p=(async()=>{if(T)try{const b=await tapra(t,o.voice,r,o.mood);BT.down='';return b}catch(e){BT.down=e.why;kept.delete(k);if(o.strict||e.why==='empty'||e.why==='key')throw{code:'tapra',why:e.why}}return make(t,v,r)})();kept.set(k,p);p.catch(()=>kept.delete(k));if(kept.size>120)kept.delete(kept.keys().next().value);return p};
@@ -25,13 +25,23 @@ const tts={ready:(t,o={})=>{if(t.trim())line(t,o).catch(()=>{})},async speak(t,o
   const u=URL.createObjectURL(b);await new Promise((ok,no)=>{const end=f=>{stopNow=null;au.onended=au.onerror=null;URL.revokeObjectURL(u);f()};stopNow=()=>end(()=>no({code:'stopped'}));au.onended=()=>end(ok);au.onerror=()=>end(()=>no({code:'voice'}));au.src=u;au.play().catch(()=>end(()=>no({code:'voice'})))})},
  stop(){gen++;if(stopNow){au.pause();stopNow()}}};
 /* the same shape as the browser's own listener, but it understands Tunisian, and notices when he switches to French or English */
-let mix=true;/* if Azure won't tell three languages apart with Tunisian among them, listen for Tunisian alone */
-class Ear{start(){const c=conf();c.setProperty(S().PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs,'12000');c.setProperty(S().PropertyId.Speech_SegmentationSilenceTimeoutMs,'1600');
-  const a=S().AudioConfig.fromDefaultMicrophoneInput(),R=S().SpeechRecognizer,many=mix&&S().AutoDetectSourceLanguageConfig.fromLanguages(['ar-TN','fr-FR','en-GB']);if(!many)c.speechRecognitionLanguage=this.lang||'ar-TN';const r=this.r=many?R.FromConfig(c,many,a):new R(c,a);let done=false;
-  const out=(t,f)=>{const z=[{transcript:t}];z.isFinal=f;this.onresult?.({results:[z]})},end=()=>{if(done)return;done=true;try{r.close()}catch{}this.onend?.()};this.end=end;
-  r.recognizing=(_,e)=>{if(!done&&e.result.text)out(e.result.text,false)};r.canceled=(_,e)=>{if(done)return;const mic=/permission|notallowed|microphone/i.test(e.errorDetails||'');if(e.reason===S().CancellationReason.Error&&many&&!mic&&!/401|403|key|quota/i.test(e.errorDetails||'')){mix=false;done=true;try{r.close()}catch{}window.BT.solo?.();return this.start()}if(e.reason===S().CancellationReason.Error)this.onerror?.({error:/permission|notallowed|microphone/i.test(e.errorDetails||'')?'not-allowed':'network',detail:e.errorDetails});end()};
-  r.recognizeOnceAsync(x=>{if(!done&&x.text)out(x.text,true);end()},e=>{if(!done)this.onerror?.({error:/permission|notallowed|microphone/i.test(String(e))?'not-allowed':'network',detail:String(e)});end()})}
- stop(){this.end?.()}abort(){this.end?.()}}
+/* Two listeners on one microphone: one only knows Tunisian, the other French and English. Whoever answers gets both
+   guesses and decides from the conversation. One listener choosing the language itself turned "labes" into "bas". */
+class Ear{start(){this.go().catch(e=>{this.onerror?.({error:/permission|notallowed|denied/i.test(e.name+e.message)?'not-allowed':'network',detail:String(e)});this.onend?.()})}
+ async go(){const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});let done=false,ar='',ot='',left=2,z;
+  if(this.dead){stream.getTracks().forEach(t=>t.stop());return}
+  const R=S().SpeechRecognizer,all=[],shut=()=>{if(done)return;done=true;clearTimeout(z);all.forEach(r=>{try{r.close()}catch{}});stream.getTracks().forEach(t=>t.stop());this.other=ot;if(ar)this.emit(ar,true);this.onend?.()};this.end=shut;
+  const mk=(langs)=>{const c=conf();c.setProperty(S().PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs,'12000');c.setProperty(S().PropertyId.Speech_SegmentationSilenceTimeoutMs,'1300');const a=S().AudioConfig.fromStreamInput(stream.clone());let r;
+   if(langs.length>1)r=R.FromConfig(c,S().AutoDetectSourceLanguageConfig.fromLanguages(langs),a);else{c.speechRecognitionLanguage=langs[0];r=new R(c,a)}all.push(r);
+   if(langs[0]==='ar-TN'&&S().PhraseListGrammar)try{const g=S().PhraseListGrammar.fromRecognizer(r);['لاباس','عسلامة','شنوّة','برشا','توّة','نحب','يعيّشك','باهي','ماشي','الدار','القهوة','تاعب','غدوة','البارح','ما فهمتش'].forEach(w=>g.addPhrase(w))}catch{}
+   return r};
+  const fin=()=>{if(!--left)shut();else{clearTimeout(z);z=setTimeout(shut,900)}};
+  const t=mk(['ar-TN']),f=mk(['fr-FR','en-GB']);
+  t.recognizing=(_,e)=>{if(!done&&e.result.text)this.emit(e.result.text,false)};
+  t.canceled=(_,e)=>{if(!done&&e.reason===S().CancellationReason.Error){this.onerror?.({error:'network',detail:e.errorDetails});shut()}};f.canceled=()=>{};
+  t.recognizeOnceAsync(x=>{ar=x.text||'';fin()},()=>fin());f.recognizeOnceAsync(x=>{ot=x.text||'';fin()},()=>fin())}
+ emit(t,f){const z=[{transcript:t}];z.isFinal=f;this.onresult?.({results:[z]})}
+ stop(){this.dead=true;this.end?.()}abort(){this.dead=true;this.onresult=this.onend=this.onerror=null;this.end?.()}}
 /* with a Claude key, nothing is sent to Google */
 const claude=async(m,o)=>{let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-api-key':get('cl'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:1500,messages:m})})}catch(e){if(e.name==='AbortError')throw e;throw{code:'network'}}
  if(!r.ok){const t=await r.text();throw{code:r.status===401||r.status===403?'key':/credit/i.test(t)?'credit':r.status===429||r.status===529?'rate_limited':'network'}}
