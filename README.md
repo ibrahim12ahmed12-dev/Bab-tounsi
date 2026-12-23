@@ -14,7 +14,7 @@ Photographs from Wikimedia Commons, cropped, resized, and animated in the app (a
 
 The people on calls (`face/`) do not exist: their portraits were generated with AI in Canva. `faces.js` moves a portrait to follow the voice, using face points stored in `faces.json` (found once with MediaPipe Face Mesh). It is built from `faces.src.js` with esbuild and uses Delaunator (ISC).
 
-The three friends are filmed: `face/v/` holds AI-generated footage of invented people made in Canva, with sheets of their own mouths cut from it. `film.js` plays it and picks, 24 times a second, the filmed mouth that fits the sound about to be heard; the portraits are the fallback.
+The three friends are filmed: `face/v/` holds AI-generated footage of invented people made in Canva. `film.js` plays it uncut and picks, for each phrase, the stretch of talking that rises and falls most like the voice; the portraits are the fallback.
 
 Videos play in YouTube’s own player; podcasts play from their public feeds. Nothing of theirs is stored here.
 
