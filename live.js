@@ -32,7 +32,9 @@ class Call{constructor(o){Object.assign(this,o);this.nodes=new Set();this.at=0;t
  /* Tapra says the words the live model chose; if Tapra fails, the model's own voice is played and used from then on */
  async other(){const t=this.said.trim(),c=this.clip,n=this.turn=(this.turn||0)+1;this.said='';this.clip=[];let b=null;try{b=await this.speak(t)}catch{this.speak=null}if(this.over||n!==this.turn)return;this.on.done?.(b||wav(c));if(!b){for(const u of c)this.play(u);this.clip=[];return}
   try{const a=await ctx.decodeAudioData(await b.arrayBuffer());if(this.over||n!==this.turn)return;const s=ctx.createBufferSource();s.buffer=a;s.connect(ctx.destination);this.on.state?.('speaking');s.onended=()=>{this.nodes.delete(s);if(!this.over)this.on.state?.('listening')};this.nodes.add(s);s.start()}catch{this.on.state?.('listening')}}
- quiet(){this.turn=(this.turn||0)+1;this.said='';for(const s of this.nodes){s.onended=null;try{s.stop()}catch{}}this.nodes.clear();this.at=0;this.clip=[];if(!this.over)this.on.state?.('listening')}
+ /* someone else's recorded line, on the same call; resolves false if he cut in */
+ async clipIn(b){try{const a=await ctx.decodeAudioData(await b.arrayBuffer());if(this.over)return false;return await new Promise(ok=>{const s=ctx.createBufferSource();s.buffer=a;s.connect(ctx.destination);s._cut=()=>ok(false);s.onended=()=>{this.nodes.delete(s);ok(true)};this.nodes.add(s);s.start()})}catch{return true}}
+ quiet(){this.turn=(this.turn||0)+1;this.said='';for(const s of this.nodes){s.onended=null;s._cut?.();try{s.stop()}catch{}}this.nodes.clear();this.at=0;this.clip=[];if(!this.over)this.on.state?.('listening')}
  mute(v){this.muted=v;if(v)this.line?.send({realtimeInput:{audioStreamEnd:true}})}text(t){this.quiet();this.last=Date.now();this.line?.text(t)}
  end(){this.over=true;live=0;clearInterval(this.idle);this.quiet();this.line?.close();this.stream?.getTracks().forEach(t=>t.stop());try{this.src?.disconnect();this.ear?.disconnect()}catch{}}}
 /* the same voices reading a given line, for words, warm-ups, group calls and corrections; a line stays open a minute and is reused */
