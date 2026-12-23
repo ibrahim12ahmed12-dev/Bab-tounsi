@@ -1,6 +1,6 @@
 # Bab Tounsi
 
-A personal web app for practising spoken Tunisian Arabic. No keys or personal data are stored in this repository; keys are typed on the device and stay in its browser.
+A personal web app for practising spoken Tunisian Arabic. No keys or personal data are stored in this repository; keys are typed on the device and stay in its browser. `sync.js` shares the memory between his devices: it is encrypted in the browser and stored by the Worker in `relay.js` (needs a D1 database bound as `DB`).
 
 Photographs from Wikimedia Commons, cropped, resized, and animated in the app (adaptations under the same licences):
 
