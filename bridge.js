@@ -14,7 +14,7 @@ const make=(text,voice,rate)=>new Promise((ok,no)=>{const c=conf();c.speechSynth
 /* Tapra: voices made in Tunisia for Derja mixed with French, with a mood for each line */
 const MOOD=['happy','sad','angry','surprised','whisper'];
 const tapra=async(t,who,rate,mood)=>{const f=new FormData(),o={input:t,model:'tapra-speak-flash-v1',language:'aeb',voice:who==='glassy'?get('vm')||'mariem':who==='rounded'?get('vy')||'anis':get('vi')||'ines',style:'conversation',response_format:'mp3',speed:String(rate)};if(MOOD.includes(mood))o.emotion=mood;for(const k in o)f.append(k,o[k]);
- let r;try{r=await fetch(get('rl')||'https://api.tapra.tn/v1/audio/speech',{method:'POST',headers:{Authorization:'Bearer '+get('tp')},body:f})}catch(e){throw{code:'tapra',why:'network'}}
+ let r;try{r=await fetch(get('rl')||'https://bab-tounsi-voice.ibrahim12ahmed12.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+get('tp')},body:f})}catch(e){throw{code:'tapra',why:'network'}}
  if(!r.ok)throw{code:'tapra',why:r.status===402?'empty':r.status===401||r.status===403?'key':'busy'};const b=r.headers.get('x-tapra-balance-tnd');if(b)put('bal',b);return new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})};
 const kept=new Map();
 const plan=(t,o)=>{const L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=L==='ar'?VO.ar[o.voice]||VO.ar.airy:VO[L],r=o.rate||1,T=L==='ar'&&get('tp');return{v,r,T,k:(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+r+t}};
