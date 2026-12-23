@@ -43,7 +43,7 @@ class Ear{start(){this.go().catch(e=>{this.onerror?.({error:/permission|notallow
  emit(t,f){const z=[{transcript:t}];z.isFinal=f;this.onresult?.({results:[z]})}
  stop(){this.dead=true;this.end?.()}abort(){this.dead=true;this.onresult=this.onend=this.onerror=null;this.end?.()}}
 /* with a Claude key, nothing is sent to Google */
-const claude=async(m,o)=>{let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-api-key':get('cl'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:1500,messages:m})})}catch(e){if(e.name==='AbortError')throw e;throw{code:'network'}}
+const claude=async(m,o)=>{let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-api-key':get('cl'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:1500,messages:m.map((x,i)=>i||typeof x.content!=='string'?x:{...x,content:[{type:'text',text:x.content,cache_control:{type:'ephemeral'}}]})})})}catch(e){if(e.name==='AbortError')throw e;throw{code:'network'}}
  if(!r.ok){const t=await r.text();throw{code:r.status===401||r.status===403?'key':/credit/i.test(t)?'credit':r.status===429||r.status===529?'rate_limited':'network'}}
  const j=await r.json(),t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');if(!t)throw{code:'shape'};return{text:t}};
 const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
