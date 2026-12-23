@@ -20,7 +20,7 @@ const kept=new Map();
 const plan=(t,o)=>{const L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=L==='ar'?VO.ar[o.voice]||VO.ar.airy:VO[L],r=o.rate||1,T=L==='ar'&&get('tp');return{v,r,T,k:(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+r+t}};
 /* each line is made once; the next speaker's line is made while the first is still talking */
 const line=(t,o)=>{const{v,r,T,k}=plan(t,o);if(kept.has(k))return kept.get(k);
- const p=(async()=>{if(T)try{const b=await tapra(t,o.voice,r,o.mood);BT.down='';return b}catch(e){BT.down=e.why;if(o.strict)throw e;kept.delete(k)}return make(t,v,r)})();kept.set(k,p);p.catch(()=>kept.delete(k));if(kept.size>120)kept.delete(kept.keys().next().value);return p};
+ const p=(async()=>{if(T)try{const b=await tapra(t,o.voice,r,o.mood);BT.down='';return b}catch(e){BT.down=e.why;kept.delete(k);if(o.strict||e.why==='empty'||e.why==='key')throw{code:'tapra',why:e.why}}return make(t,v,r)})();kept.set(k,p);p.catch(()=>kept.delete(k));if(kept.size>120)kept.delete(kept.keys().next().value);return p};
 const tts={ready:(t,o={})=>{if(t.trim())line(t,o).catch(()=>{})},async speak(t,o={}){tts.stop();if(!t.trim())return;const id=gen,b=await line(t,o);if(id!==gen)throw{code:'stopped'};
   const u=URL.createObjectURL(b);await new Promise((ok,no)=>{const end=f=>{stopNow=null;au.onended=au.onerror=null;URL.revokeObjectURL(u);f()};stopNow=()=>end(()=>no({code:'stopped'}));au.onended=()=>end(ok);au.onerror=()=>end(()=>no({code:'voice'}));au.src=u;au.play().catch(()=>end(()=>no({code:'voice'})))})},
  stop(){gen++;if(stopNow){au.pause();stopNow()}}};
