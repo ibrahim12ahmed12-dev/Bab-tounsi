@@ -1,8 +1,8 @@
-/* Gives the app its ears and Tunisian voices (Azure Speech), its replies (Gemini) and its memory (this phone).
+/* Gives the app its ears and Tunisian voices (Azure Speech), its replies (Claude or Gemini) and its memory (this phone).
    No keys are in this file: they are typed on the phone and stay in its browser storage. */
 {
 const S=()=>window.SpeechSDK,get=k=>{try{return localStorage['bt-'+k]||''}catch{return''}},put=(k,v)=>{try{localStorage['bt-'+k]=v}catch{}};
-const ready=()=>!!(get('az')&&get('rg')&&get('gm'));
+const ready=()=>!!(get('az')&&get('rg')&&(get('cl')||get('gm')));
 const VO={ar:{airy:'ar-TN-ReemNeural',rounded:'ar-TN-HediNeural'},en:'en-GB-RyanNeural',fr:'fr-FR-HenriNeural'};
 const conf=()=>S().SpeechConfig.fromSubscription(get('az'),get('rg'));
 const x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -29,8 +29,13 @@ class Ear{start(){const c=conf();c.setProperty(S().PropertyId.SpeechServiceConne
   r.recognizing=(_,e)=>{if(!done&&e.result.text)out(e.result.text,false)};r.canceled=(_,e)=>{if(done)return;const mic=/permission|notallowed|microphone/i.test(e.errorDetails||'');if(e.reason===S().CancellationReason.Error&&many&&!mic&&!/401|403|key|quota/i.test(e.errorDetails||'')){mix=false;done=true;try{r.close()}catch{}window.BT.solo?.();return this.start()}if(e.reason===S().CancellationReason.Error)this.onerror?.({error:/permission|notallowed|microphone/i.test(e.errorDetails||'')?'not-allowed':'network',detail:e.errorDetails});end()};
   r.recognizeOnceAsync(x=>{if(!done&&x.text)out(x.text,true);end()},e=>{if(!done)this.onerror?.({error:/permission|notallowed|microphone/i.test(String(e))?'not-allowed':'network',detail:String(e)});end()})}
  stop(){this.end?.()}abort(){this.end?.()}}
+/* with a Claude key, nothing is sent to Google */
+const claude=async(m,o)=>{let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-api-key':get('cl'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:1500,messages:m})})}catch(e){if(e.name==='AbortError')throw e;throw{code:'network'}}
+ if(!r.ok){const t=await r.text();throw{code:r.status===401||r.status===403?'key':/credit/i.test(t)?'credit':r.status===429||r.status===529?'rate_limited':'network'}}
+ const j=await r.json(),t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');if(!t)throw{code:'shape'};return{text:t}};
 const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash','gemini-3.5-flash-lite'];
 const sample=async(input,o={})=>{const m=typeof input==='string'?[{role:'user',content:input}]:input;let last={code:'network'};
+ if(get('cl'))return claude(m,o);
  for(const id of MODELS){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${id}:generateContent`,{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-goog-api-key':get('gm')},body:JSON.stringify({contents:m.map(q=>({role:q.role==='assistant'?'model':'user',parts:[{text:q.content}]})),generationConfig:{responseMimeType:'application/json',temperature:.9}})})}catch(e){if(e.name==='AbortError')throw e;throw{code:'network'}}
   if(r.ok){const j=await r.json(),t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(!t)throw{code:'shape'};return{text:t}}
   if(r.status===400||r.status===401||r.status===403){const t=await r.text();if(/api key|permission/i.test(t))throw{code:'key'};last={code:'network'};continue}last={code:r.status===429?'rate_limited':'network'}}throw last};
