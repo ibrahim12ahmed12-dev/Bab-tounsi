@@ -69,7 +69,9 @@ const claude=async(m,o)=>{let r;try{r=await fetch('https://api.anthropic.com/v1/
 const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
 /* a busy model is skipped for ten minutes, so only one reply is ever slow */
 const rest={};
-const sample=async(input,o={})=>{const m=typeof input==='string'?[{role:'user',content:input}]:input;let last={code:'network'};
+/* the better model gets a few seconds; the quick one is already working beside it, so a slow day at Google is never his problem */
+const sample=async(input,o={})=>{if(o.lite||BT.brain()==='claude'||MODELS.filter(x=>!/lite/.test(x)).every(x=>rest[x]>Date.now()))return sample1(input,BT.brain()==='claude'?o:{...o,lite:true});const small=sample1(input,{...o,lite:true}),big=sample1(input,o);small.catch(()=>{});big.catch(()=>{});try{return await Promise.race([big,new Promise((_,no)=>setTimeout(()=>no(0),o.fast?4000:6500))])}catch{return small.catch(()=>big)}};
+const sample1=async(input,o={})=>{const m=typeof input==='string'?[{role:'user',content:input}]:input;let last={code:'network'};
  if(BT.brain()==='claude')return claude(m,o);
  for(const id of o.lite?[...MODELS].reverse():MODELS){const lite=/lite/.test(id);if(!lite&&rest[id]>Date.now())continue;let r;const c=new AbortController(),z=setTimeout(()=>c.abort(),lite?20000:6000),x=()=>c.abort();o.signal?.addEventListener('abort',x);try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${id}:generateContent`,{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-goog-api-key':get('gm')},body:JSON.stringify({contents:m.map(q=>({role:q.role==='assistant'?'model':'user',parts:[{text:q.content}]})),generationConfig:{responseMimeType:'application/json',temperature:o.fast?.4:.9,...(lite?{thinkingConfig:{thinkingLevel:'minimal'}}:{})}})})}catch(e){if(o.signal?.aborted)throw e;rest[id]=Date.now()+6e5;last={code:'network'};continue}finally{clearTimeout(z);o.signal?.removeEventListener('abort',x)}
   if(r.status>=500||r.status===429)rest[id]=Date.now()+6e5;
