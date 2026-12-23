@@ -2,7 +2,8 @@
    No keys are in this file: they are typed on the phone and stay in its browser storage. */
 {
 const S=()=>window.SpeechSDK,get=k=>{try{return localStorage['bt-'+k]||''}catch{return''}},put=(k,v)=>{try{localStorage['bt-'+k]=v}catch{}};
-const ready=()=>!!(get('az')&&get('rg')&&(get('cl')||get('gm')));
+/* a live call needs only the Gemini key; group calls and Claude also need Azure to listen */
+const full=()=>!!(get('az')&&get('rg')&&(get('cl')||get('gm'))),ready=p=>full()||!!(get('gm')&&p!=='group'&&get('lv')!=='off'&&!(get('cl')&&get('br')==='claude'));
 const VO={ar:{airy:'ar-TN-ReemNeural',rounded:'ar-TN-HediNeural',glassy:'ar-TN-ReemNeural'},en:{rounded:'en-GB-RyanNeural',airy:'en-GB-SoniaNeural',glassy:'en-GB-LibbyNeural'},fr:{rounded:'fr-FR-HenriNeural',airy:'fr-FR-DeniseNeural',glassy:'fr-FR-BrigitteNeural'}};
 const conf=()=>S().SpeechConfig.fromSubscription(get('az'),get('rg'));
 const x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -66,5 +67,5 @@ const db={doc:()=>({async get(){const t=get('mem');return{exists:!!t,data:()=>JS
 let tq=null,tqAt=0;const tapraUp=()=>{if(!get('tp'))return Promise.resolve(false);if(!tq||Date.now()-tqAt>6e5){tqAt=Date.now();tq=Promise.race([tapra('آه','airy',1,'').then(()=>{tapOff=0;return true},()=>false),new Promise(r=>setTimeout(()=>r(false),6000))])}return tq};
 const tapraSay=async(t,v)=>{try{return await tapra(t,v,1,'')}catch(e){BT.down=e.why;tq=Promise.resolve(false);tqAt=Date.now();throw e}};
 if(get('tp'))setTimeout(tapraUp,800);
-window.BT={tapraUp,tapraSay,brain:()=>get('cl')&&(get('br')!=='gemini'||!get('gm'))?'claude':'gemini',ready,get,put,make,sample,VO};window.SpeechRecognition=Ear;window.claude={use:async n=>({tts,sample,db})[n]||null};
+window.BT={brainReady:()=>!!(get('gm')||get('cl')),tapraUp,tapraSay,brain:()=>get('cl')&&(get('br')!=='gemini'||!get('gm'))?'claude':'gemini',ready,get,put,make,sample,VO};window.SpeechRecognition=Ear;window.claude={use:async n=>({tts,sample,db})[n]||null};
 }
