@@ -3,7 +3,7 @@
 {
 const S=()=>window.SpeechSDK,get=k=>{try{return localStorage['bt-'+k]||''}catch{return''}},put=(k,v)=>{try{localStorage['bt-'+k]=v}catch{}};
 const ready=()=>!!(get('az')&&get('rg')&&(get('cl')||get('gm')));
-const VO={ar:{airy:'ar-TN-ReemNeural',rounded:'ar-TN-HediNeural'},en:'en-GB-RyanNeural',fr:'fr-FR-HenriNeural'};
+const VO={ar:{airy:'ar-TN-ReemNeural',rounded:'ar-TN-HediNeural',glassy:'ar-TN-ReemNeural'},en:'en-GB-RyanNeural',fr:'fr-FR-HenriNeural'};
 const conf=()=>S().SpeechConfig.fromSubscription(get('az'),get('rg'));
 const x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* one audio element, unlocked by the first touch, so a phone lets it speak later on its own */
@@ -13,11 +13,11 @@ const make=(text,voice,rate)=>new Promise((ok,no)=>{const c=conf();c.speechSynth
  const l=voice.slice(0,5);s.speakSsmlAsync(`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${l}"><voice name="${voice}"><prosody rate="${Math.round((rate-1)*100)}%">${x(text)}</prosody></voice></speak>`,r=>{s.close();r.reason===S().ResultReason.SynthesizingAudioCompleted?ok(new Blob([r.audioData],{type:'audio/mpeg'})):no({code:'voice',detail:r.errorDetails})},e=>{s.close();no({code:'voice',detail:String(e)})})});
 /* Tapra: voices made in Tunisia for Derja mixed with French, with a mood for each line */
 const MOOD=['happy','sad','angry','surprised','whisper'];
-const tapra=async(t,who,rate,mood)=>{const f=new FormData(),o={input:t,model:'tapra-speak-flash-v1',language:'aeb',voice:get(who==='rounded'?'vy':'vi')||(who==='rounded'?'youssef':'ines'),style:'conversation',response_format:'mp3',speed:String(rate)};if(MOOD.includes(mood))o.emotion=mood;for(const k in o)f.append(k,o[k]);
+const tapra=async(t,who,rate,mood)=>{const f=new FormData(),o={input:t,model:'tapra-speak-flash-v1',language:'aeb',voice:who==='glassy'?get('vm')||'mariem':who==='rounded'?get('vy')||'anis':get('vi')||'ines',style:'conversation',response_format:'mp3',speed:String(rate)};if(MOOD.includes(mood))o.emotion=mood;for(const k in o)f.append(k,o[k]);
  let r;try{r=await fetch(get('rl')||'https://api.tapra.tn/v1/audio/speech',{method:'POST',headers:{Authorization:'Bearer '+get('tp')},body:f})}catch(e){throw{code:'tapra',why:'network'}}
  if(!r.ok)throw{code:'tapra',why:r.status===402?'empty':r.status===401||r.status===403?'key':'busy'};const b=r.headers.get('x-tapra-balance-tnd');if(b)put('bal',b);return new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})};
 const kept=new Map();
-const tts={async speak(t,o={}){tts.stop();if(!t.trim())return;const id=gen,L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=L==='ar'?VO.ar[o.voice]||VO.ar.airy:VO[L],r=o.rate||1,T=L==='ar'&&get('tp'),k=(T?'t'+get('vi')+get('vy')+(o.mood||''):'')+v+r+t;
+const tts={async speak(t,o={}){tts.stop();if(!t.trim())return;const id=gen,L=/^(ar|fr|en)/.exec(o.language||'ar')?.[0]||'ar',v=L==='ar'?VO.ar[o.voice]||VO.ar.airy:VO[L],r=o.rate||1,T=L==='ar'&&get('tp'),k=(T?'t'+(o.voice||'')+get('vi')+get('vy')+get('vm')+(o.mood||''):'')+v+r+t;
   let b=kept.get(k);if(!b){if(T)try{b=await tapra(t,o.voice,r,o.mood);BT.down=''}catch(e){BT.down=e.why;if(o.strict)throw e}if(id!==gen)throw{code:'stopped'};b=b||await make(t,v,r);if(!T||!BT.down)kept.set(k,b);if(kept.size>120)kept.delete(kept.keys().next().value)}if(id!==gen)throw{code:'stopped'};
   const u=URL.createObjectURL(b);await new Promise((ok,no)=>{const end=f=>{stopNow=null;au.onended=au.onerror=null;URL.revokeObjectURL(u);f()};stopNow=()=>end(()=>no({code:'stopped'}));au.onended=()=>end(ok);au.onerror=()=>end(()=>no({code:'voice'}));au.src=u;au.play().catch(()=>end(()=>no({code:'voice'})))})},
  stop(){gen++;if(stopNow){au.pause();stopNow()}}};
