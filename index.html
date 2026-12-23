@@ -3,7 +3,7 @@
 <title>Bab Tounsi</title>
 <meta name="claude:search" content="Learn to speak Tunisian Arabic by talking with Younes or Ines, two Tunisian friends who answer back, help in English or French, remember you, and go over your mistakes out loud and in writing. Also a searchable phrase book and dictionary of Tunisian words with English and French, ten short listen-and-answer warm-ups, and photographs of Sidi Bou Said. A Derja or Tounsi conversation partner and spoken language trainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon2.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><script src="speech.js"></script><script src="vowels.js?v=3"></script><script src="scenes.js?v=4"></script><script src="alive.js?v=2"></script><script src="watch.js?v=2"></script><script src="bridge.js?v=18"></script><script src="live.js?v=5"></script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon2.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><script src="speech.js"></script><script src="vowels.js?v=3"></script><script src="scenes.js?v=4"></script><script src="alive.js?v=2"></script><script src="watch.js?v=2"></script><script src="bridge.js?v=19"></script><script src="live.js?v=5"></script>
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#f2f2f7"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#000000">
 <style>
 /* Laid out by Apple's published guidance (grouped lists, floating glass bar, system type) around one idea of our own: every friend is a door in Sidi Bou Said. */
@@ -359,16 +359,32 @@ Answer with one JSON object and nothing else:
 let endId=0,about='';
 /* a correction is only worth showing if it changes more than the spelling, and speaks to him plainly */
 const bones=t=>plain(t).replace(/[^a-z0-9 ]/g,' ').replace(/sh/g,'ch').replace(/5/g,'kh').replace(/8/g,'gh').replace(/2/g,'').replace(/(.)\1/g,'$1').replace(/\s+/g,'').replace(/[aeiouy]+(?=.)/g,'').replace(/[ei]+$/,'i').replace(/[ou]+$/,'u');
-const goodFix=x=>!!(x?.said&&x.better&&x.why)&&!AR.test(x.said)&&!AR.test(x.better)&&bones(x.said)!==bones(x.better)&&!/transcri|already (correct|right)|spell|one word|written|orthograph|standard arabic root/i.test(x.why)&&!/^(he|the learner|the user|his)\b|\bhe (used|said|meant)\b/i.test(x.why);
+const goodFix=x=>!!(x?.said&&x.better&&x.why)&&!AR.test(x.said)&&!AR.test(x.better)&&bones(x.said)!==bones(x.better)&&!/transcri|already (correct|right)|spell|one word|written|mishear|misheard|incomplete|grammatic|rarely|orthograph|standard arabic root/i.test(x.why)&&!/^(he|the learner|the user|his)\b|\bhe (used|said|meant)\b/i.test(x.why);
 const fixOf=x=>({said:String(x.said).slice(0,160),better:String(x.better).slice(0,160),ar:AR.test(x.ar||'')?String(x.ar).slice(0,160):'',en:String(x.en||'').slice(0,120),why:String(x.why).slice(0,240),k:x.kind==='wrong'?'wrong':'natural',d:day()});
+/* what keeps the model in Tunis: the app's own checked words, the small words it gets wrong, and a few whole sentences */
+const DERJA=()=>`Tunis Derja only. The small words matter most:
+if = ken (never idha, ida, law, in) / still = mazelt, mazel / not = mouch, ma...ch (never laysa, lam, lan) / going to = bech / but = ama / because = 3la khater / that, who, which = elli / when = wa9telli / now = tawwa / this = hedha, hedhi / like this = hakka / I have = 3andi / I have to = lezemni / I can = nnajjem / I think = dhaherli / I'm sure = met2akked / so = mela, donc / with me = m3aya / nothing = 7atta chay / until = 7atta / I = ena / we = a7na / to me = -li, lili
+Never: rani, rana, wesh, bezzaf, daba, kifek, shu, ezzayak, sawfa, hal, aydan, kathir, jiddan, laken, mazalni.
+Months and seasons: essif (summer), echta (winter). French is fine for the things Tunisians say in French.
+Whole sentences to sound like:
+Mazelt ma na3rech ken nnajjem nji essif hedha. = I still don't know if I can come this summer.
+Lezemni nkammel khedmti 9bal ma nokhrej. = I have to finish my work before I go out.
+Kont bech nkallmek ama nsit. = I was going to call you but I forgot.
+Ma fhemtech chnowa t7eb t9oul. = I didn't understand what you mean.
+9oltlou elli mouch bech nji. = I told him I'm not coming.
+9addech tawwa men chhar ma ritekch! = I haven't seen you in months!
+Checked words: ${W.flatMap(w=>w[1]).map(x=>x[2]+' '+x[3]+' = '+x[0]).join('; ')}`;
 const RULES=`A good correction:
 - "wrong" means the grammar or the word is really wrong or changes the meaning; "natural" means people would understand, but Tunisians say it another way.
 - Derja has no fixed spelling and many accents. Never correct spelling, a vowel, a missing or extra letter, word spacing, French mixed in, or a form used in some region of Tunisia. If his way is also said in Tunisia, leave it alone.
+- Leave out anything that could simply have been misheard, any word you don't recognise, and any sentence that is only short or unfinished. The corrections worth making are: the wrong person or tense, the wrong small word (fi, l-, m3a, men), a formal Arabic word where Derja has its own, or a missing ma...ch.
 - "why" speaks to him as "you", in one short plain sentence with an example of when to use it, and no grammar terms, like: Use fi when you're in a place, and l- when you're going there.
 - "said" and "better" are both in Latin chat spelling with 3 7 9, "ar" is "better" in Arabic script, "en" is what "better" means.`;
 /* when a call ends: what it was about, what went well, what to fix, words worth keeping, and what comes next */
 async function wrap(c,log){const s=P[c.p].scene;try{if(!ask1)ask1=await window.claude.use('sample');const o=JSON.parse((await ask1(`This was a practice call in Tunisian Derja between a learner and ${P[c.p].n}${s?', in the scene "'+s.t+'"':', his friend'}. Lines come from automatic transcription, which often mishears him: an odd word or a line that makes no sense is the transcription, never his mistake.
 ${log}
+
+${DERJA()}
 
 ${RULES}
 Pick at most the THREE most useful corrections, only from HIM lines, only when you are certain what he said. None is a fine answer.
@@ -388,7 +404,7 @@ async function drill(){const list=due().slice(0,8);if(!list.length)return;const 
    const m=miss.has(c.la);c.b=m?0:Math.min(4,c.b+1);c.miss=m?(c.miss||0)+1:Math.max(0,(c.miss||0)-1);c.due=day([1,3,7,16,35][c.b]);st.last=day();keep();$('#dots i').style.width=100*(++n)/list.length+'%'}
   cur=null;home()}catch(e){if(e!==0)throw e}}
 /* old corrections and memories are cleaned once, then whenever enough new ones have piled up; the originals are kept aside */
-let tidying=false;async function tidy(){if(tidying||!BT.ready())return;const first=st.tv!==2;if(!first&&(st.about.length<(st.an||0)+8))return;tidying=true;
+let tidying=false;async function tidy(){if(tidying||!BT.ready())return;const first=st.tv!==3;if(!first&&(st.about.length<(st.an||0)+8))return;tidying=true;
  try{const old={slips:st.slips,about:st.about};if(!ask1)ask1=await window.claude.use('sample');
   const o=JSON.parse((await ask1(`Clean up two lists kept about a learner of Tunisian Derja. Today is ${day()}.
 MEMORIES:
@@ -396,15 +412,17 @@ ${st.about.map((x,i)=>i+': '+x).join('\n')||'(none)'}
 Merge the ones that say the same thing. Keep only what is stated, add nothing. Where two disagree, keep the later one. Each starts with "He", or with "Plan:" if it is temporary.
 ${first?`CORRECTIONS:
 ${st.slips.map((x,i)=>i+': said "'+x.said+'" better "'+x.better+'" ('+bare(x.why)+')').join('\n')||'(none)'}
-Keep only the ones that are truly right and useful, and rewrite them. Drop the rest without hesitation.
+These came from a careless checker working on misheard speech, so expect more than half to be wrong or pointless. Drop those. Keep a correction only if you would bet on it, and rewrite it. Keeping three good ones is better than ten.
+${DERJA()}
 ${RULES}
 `:''}Answer with one JSON object only: {"about":["..."]${first?',"fixes":[{"said":"...","better":"...","ar":"...","en":"...","kind":"wrong or natural","why":"..."}]':''}}`)).text.match(/\{[\s\S]*\}/)[0]);
   if(!Array.isArray(o.about)||old.about.length&&!o.about.length||first&&!Array.isArray(o.fixes)||old.about!==st.about||old.slips!==st.slips)throw 0;
-  if(first){st.old=old;st.slips=o.fixes.filter(goodFix).map(fixOf);st.slips.forEach(card);st.tv=2}st.about=o.about.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.slice(0,160)).slice(0,40);st.an=st.about.length;keep()}catch{}tidying=false}
+  if(first){st.old=old;st.slips=o.fixes.filter(goodFix).map(fixOf);st.slips.forEach(card);st.tv=3}st.about=o.about.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.slice(0,160)).slice(0,40);st.an=st.about.length;keep()}catch{}tidying=false}
 /* anything he wants to say, the way someone from Tunis would */
 async function howSay(t,box,back){t=t.trim();if(!t)return;box.innerHTML='<div class="how"><p class="q">Asking…</p></div>';try{if(!ask1)ask1=await window.claude.use('sample');const o=JSON.parse((await ask1(`${AR.test(t)||/[379]/.test(t)?'A learner heard or read this in Tunisian Derja and wants to understand it':'How would a young man from Tunis say this in everyday spoken Derja, never standard Arabic'}: ${JSON.stringify(t)}
-Keep the full meaning. Short, common words over clever ones. French words where Tunisians really use them.
-Answer with one JSON object only: {"en":"English meaning","la":"the most natural way, Latin chat spelling with 3 7 9","ar":"the same in Arabic script","la2":"a shorter, more casual way to say it to a friend, or empty","ar2":"in Arabic script, or empty","bits":[up to four {"la":"a word or chunk from la","en":"what it means"}]}`)).text.match(/\{[\s\S]*\}/)[0]);if(!o.la)throw 0;
+Keep the full meaning, but say it the simple way a person would, not word for word.
+${DERJA()}
+Answer with one JSON object only: {"en":"English meaning","la":"the most natural way, Latin chat spelling with 3 7 9","ar":"the same in Arabic script","la2":"a shorter, more casual way to say it to a friend, or empty","ar2":"in Arabic script, or empty","bits":[up to four {"la":"a word or chunk from la","en":"what it means"}]}`,{fast:true})).text.match(/\{[\s\S]*\}/)[0]);if(!o.la)throw 0;
   const rows=[[o.la,o.ar,'Natural'],...(o.la2&&bones(o.la2)!==bones(o.la)?[[o.la2,o.ar2,'More casual']]:[])];box.innerHTML=`<div class="how"><p class="q">${esc(o.en||t)}</p>${rows.map((r,i)=>`<div class="a"><div><small>${r[2]}</small><b>${esc(r[0])}</b>${AR.test(r[1]||'')?`<span class="ar" lang="ar">${esc(r[1])}</span>`:''}</div><button class="rnd" data-h="${i}" aria-label="Hear it">${EAR}</button></div>`).join('')}<p class="bits">${(o.bits||[]).filter(x=>x?.la&&x.en).map(x=>`<b>${esc(x.la)}</b> ${esc(x.en)}`).join('<br>')}</p><div class="acts"><button data-h="s">Save and practise it</button><button data-h="x">Clear</button></div></div>`;
   box.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.dataset.h==='x'){box.innerHTML='';back?.()}else if(b.dataset.h==='s'){mine([o.en||t,'',o.la,AR.test(o.ar||'')?o.ar:'']);b.textContent='Saved'}else{hush();voice(rows[b.dataset.h][1]||rows[b.dataset.h][0],.85,'','ines')}};if(!call){hush();voice(o.ar||o.la,.85,'','ines')}
  }catch{box.innerHTML='<div class="how"><p class="q">That didn’t go through. Try again in a moment.</p></div>'}}
