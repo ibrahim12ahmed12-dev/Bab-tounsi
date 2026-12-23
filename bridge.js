@@ -60,5 +60,9 @@ const sample=async(input,o={})=>{const m=typeof input==='string'?[{role:'user',c
   if(r.ok){const j=await r.json(),t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(!t)throw{code:'shape'};return{text:t}}
   if(r.status===400||r.status===401||r.status===403){const t=await r.text();if(/api key|permission/i.test(t))throw{code:'key'};last={code:'network'};continue}last={code:r.status===429?'rate_limited':'network'}}throw last};
 const db={doc:()=>({async get(){const t=get('mem');return{exists:!!t,data:()=>JSON.parse(t)}},async set(d){put('mem',JSON.stringify(d))}})};
-window.BT={brain:()=>get('cl')&&(get('br')!=='gemini'||!get('gm'))?'claude':'gemini',ready,get,put,make,sample,VO};window.SpeechRecognition=Ear;window.claude={use:async n=>({tts,sample,db})[n]||null};
+/* is Tapra back? One tiny word, asked at most every ten minutes, and right when the app opens so a call never waits for it */
+let tq=null,tqAt=0;const tapraUp=()=>{if(!get('tp'))return Promise.resolve(false);if(!tq||Date.now()-tqAt>6e5){tqAt=Date.now();tq=Promise.race([tapra('آه','airy',1,'').then(()=>{tapOff=0;return true},()=>false),new Promise(r=>setTimeout(()=>r(false),6000))])}return tq};
+const tapraSay=async(t,v)=>{try{return await tapra(t,v,1,'')}catch(e){BT.down=e.why;tq=Promise.resolve(false);tqAt=Date.now();throw e}};
+if(get('tp'))setTimeout(tapraUp,800);
+window.BT={tapraUp,tapraSay,brain:()=>get('cl')&&(get('br')!=='gemini'||!get('gm'))?'claude':'gemini',ready,get,put,make,sample,VO};window.SpeechRecognition=Ear;window.claude={use:async n=>({tts,sample,db})[n]||null};
 }
